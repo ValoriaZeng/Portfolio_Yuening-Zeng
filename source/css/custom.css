@@ -1,0 +1,15 @@
+#subtitle::after {
+  content: "From CAD models to glass fiber layups — where mechanical design meets the shop floor.";
+  display: block;
+  font-size: 1rem;
+  font-weight: 300;
+  opacity: 0.8;
+  margin-top: 1rem;
+  line-height: 1.5;
+  max-width: 40em;
+  margin-left: auto;
+  margin-right: auto;
+}
+#subtitle .typed-cursor {
+  display: none;
+}
