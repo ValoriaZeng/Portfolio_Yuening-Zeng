@@ -17,8 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - run: rm -rf node_modules
       - run: npm install
-      - run: npx hexo generate
+      - run: ./node_modules/.bin/hexo generate
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
