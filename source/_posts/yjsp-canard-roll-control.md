@@ -1,8 +1,9 @@
 ---
 title: "Yellow Jacket Space Program | Canard Controls Responsible Engineer"
-date: 2026-12-24 20:00:00
+date: 2026-12-24 19:00:00
 project: Active Canard Roll Control
 period: Sep 2026 – Present
+start: "2026-09"
 index_img: /img/yjsp/cover.png
 index_img_alt: Root locus of the roll loop at maximum dynamic pressure, with the chosen gain K = 19.7 marked
 categories:

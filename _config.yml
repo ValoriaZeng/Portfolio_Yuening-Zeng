@@ -65,6 +65,10 @@ index_generator:
   per_page: 10
   order_by: -date
 
+# All posts on one Archives page, so that the timeline is not split
+archive_generator:
+  per_page: 0
+
 # Category & Tag
 default_category: uncategorized
 category_map:

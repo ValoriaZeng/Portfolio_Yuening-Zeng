@@ -1,0 +1,28 @@
+<%
+page.layout = "archive"
+page.title = theme.archive.title || __('archive.title')
+page.subtitle = theme.archive.subtitle || __('archive.subtitle')
+page.banner_img = theme.archive.banner_img
+page.banner_img_height = theme.archive.banner_img_height
+page.banner_mask_alpha = theme.archive.banner_mask_alpha
+
+// Newest start first. "start" in the front matter of a post, for example "2026-09", is when the work
+// began. Without it the publish date counts.
+const start = (p) => String(p.start || p.date.format('YYYY-MM'))
+const posts = page.posts.toArray().sort((a, b) => start(b).localeCompare(start(a)))
+let year = ''
+%>
+<div class="timeline">
+  <ol>
+    <% posts.forEach((post) => { const y = start(post).slice(0, 4) %>
+    <li>
+      <% if (y !== year) { year = y %><h2><%= y %></h2><% } %>
+      <div class="entry">
+        <p class="entry-top"><span><%= post.period || post.date.format('MMM YYYY') %></span><span class="entry-kind"><%= post.section === 'project' ? 'Project' : 'Experience' %></span></p>
+        <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+        <% if (post.project) { %><p><%= post.project %></p><% } %>
+      </div>
+    </li>
+    <% }) %>
+  </ol>
+</div>

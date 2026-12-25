@@ -35,3 +35,16 @@ honors:
 
 # Animated night sky behind every page. Set to false to turn it off.
 starfield: true
+
+# Tags page: how big each tag is in the word cloud, 1 (small) to 5 (big).
+# Tags that are not listed get 2. A tag also grows with every further post that uses it.
+tag_sizes:
+  FEA: 4
+  MATLAB/Simulink: 3
+  ANSYS: 3
+  Controls: 3
+  SolidWorks: 3
+  Composites: 2
+  Siemens NX: 2
+  Robotics: 2
+  YJSP: 1

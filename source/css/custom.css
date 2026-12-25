@@ -1,6 +1,10 @@
 /* Theme colours. Text on white uses the dark gold, text on navy the light gold.
    --gold-text switches with light and dark mode (link_hover_color in _config.fluid.yml) */
 :root {
+  /* Home page on a computer: largest total width, and right column width relative to Projects (1) */
+  --home-width: 1574px;
+  --home-side: 0.52fr;
+ 
   --navy: #0b2545;
   --gold: #c9ae5d;
   --gold-light: #e6cf87;
@@ -100,7 +104,7 @@ body:has(article.post-content) #subtitle::after {
   width: 100%;
   height: auto;
 }
-.project h3 { font-size: 1.25rem; line-height: 1.4; }
+.project h3 { font-size: 1.25rem; line-height: 1.4; text-wrap: balance; }
 .home .project-period { margin: 0.25rem 0 0.75rem; font-size: 0.9rem; }
 .project-tags, .home-links, .home-skills ul {
   display: flex;
@@ -217,6 +221,7 @@ body > footer { margin-top: 3rem; }
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 .footer-cols h2 { margin: 0 0 0.75rem; color: #fff; font-size: 1.05rem; }
+.footer-cols a + h2 { margin-top: 1.25rem; }
 .footer-cols a {
   display: block;
   padding: 0.25rem 0;
@@ -334,11 +339,115 @@ body:has(#starfield) #toc a.tocbot-active-link::before { background-color: var(-
 .footer-cols a:hover, .footer-cols a:focus-visible { color: var(--gold-light); }
 .footer-icons a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
 .project h3 a:not(:hover) { color: var(--post-heading-color); }
-.tagcloud a:not(:hover) { color: var(--post-heading-color) !important; }
 /* The sky also behind the titles of posts and list pages; About keeps its photo */
 body:has(#starfield):not(:has(.about-avatar)) #banner,
 body:has(#starfield):not(:has(.about-avatar)) #banner .mask { background: none !important; }
-body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) .header-inner { height: 17rem !important; }
-body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) #banner .banner-text { padding-top: 3rem; }
-body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) #board { margin-top: 1rem !important; }
-body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) #banner .scroll-down-bar { display: none; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)) .header-inner { height: 17rem !important; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)) #banner .banner-text { padding-top: 3rem; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)) #board { margin-top: 1rem !important; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)) #banner .scroll-down-bar { display: none; }
+/* Post header: date and reading time on one line */
+body:has(article.post-content) #banner .banner-text .mt-3,
+body:has(article.post-content) #banner .banner-text .mt-1 { display: inline-block; margin: 0.75rem 0.5rem 0 !important; }
+body:has(article.post-content) #banner .post-meta { margin: 0 !important; }
+/* Table of contents: wrapped lines start below the first one */
+#toc .toc-list-item { padding-left: 0.9rem; text-indent: -0.9rem; }
+#toc .toc-list-item ol { padding-left: 0; }
+#toc .toc-toggle { text-indent: 0; }
+
+/* Tags page: word cloud (custom_layout/tags.ejs, source/js/word-cloud.js). --size is 0 to 1 */
+.word-cloud a {
+  display: inline-block;
+  padding: 0.25rem;
+  color: var(--post-heading-color);
+  font-size: calc(0.75rem + var(--size) * clamp(2.1rem, 6vw, 5.5rem));
+  font-weight: 600;
+  line-height: 1;
+}
+.word-cloud a:nth-child(3n + 2) { color: var(--gold-text); }
+.word-cloud a:nth-child(3n) { color: var(--post-link-color); }
+.word-cloud a:hover, .word-cloud a:focus-visible { color: var(--gold-text); scale: 1.08; }
+.word-cloud a:focus-visible { outline: 2px solid var(--gold); }
+.word-cloud.packed { position: relative; }
+.word-cloud.packed a { position: absolute; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .word-cloud { animation: cloud-in 0.4s; }
+  .word-cloud a { transition: scale 0.2s; }
+  @keyframes cloud-in { from { opacity: 0; } }
+}
+
+/* Computer: the home page uses 90% of the window, see --home-width and --home-side at the top.
+   Menu and footer follow the same edges */
+@media (min-width: 1200px) {
+  header .container, footer .container, main > .container:has(.home) { max-width: min(90%, var(--home-width)); }
+  #board:has(.home) > .container { max-width: none; padding: 0; }
+  #board:has(.home) > .container > .row { margin: 0; }
+  #board:has(.home) > .container > .row > div { padding: 0; }
+  .home { grid-template-columns: minmax(0, 1fr) minmax(0, var(--home-side)); }
+  .project:has(.project-img) { grid-template-columns: 33% minmax(0, 1fr); align-items: center; }
+  .home-side { container-type: inline-size; }
+  header .container { max-width: min(90%, calc(var(--home-width) - 30px)); padding: 0; }
+}
+/* The right column stays in view while the longer left one scrolls */
+@media (min-width: 1400px) and (min-height: 880px) {
+  .home-side { position: sticky; top: 5rem; }
+}
+/* Wide right column: photo beside the name, buttons in one row, skills in two columns */
+@container (min-width: 25rem) {
+  .home-me { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 1.25rem 1.5rem; align-items: center; }
+  .home-id { margin: 0; }
+  .home-about, .home-links { grid-column: 1 / -1; margin: 0; }
+  .home-links a { flex: 1 0 20%; }
+  .home-skills { columns: 2; column-gap: 1.5rem; }
+  .home-skills .home-title, .home-skills .home-more { column-span: all; }
+  .home-skills .home-more { display: block; width: fit-content; margin-top: 0.75rem; }
+  .home-skills h3 { break-after: avoid; margin-top: 0; padding-top: 0.5rem; }
+  .home-skills ul { break-inside: avoid; margin-bottom: 0.75rem; }
+}
+
+/* Photos and video in the Engineering Open House post */
+.photos-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.markdown-body img[src$="/eoh/rocket-servos.jpg"] { width: auto; max-height: 60vh; }
+.post-video { margin: 1.5rem 0; text-align: center; }
+/* The video is upright: show only the part with the tunnel */
+.post-video video { width: 100%; max-width: 420px; aspect-ratio: 320 / 340; object-fit: cover; object-position: 50% 22%; border-radius: 0.375rem; }
+.markdown-body .post-video figcaption:not(.image-caption) { display: block; margin-top: 0.4rem; font-size: 0.85rem; }
+
+/* Archives page: timeline along a meteor (custom_layout/archive.ejs).
+   --axis is the middle of the meteor, --gap the distance from there to the cards */
+#board:has(.timeline) { background: none; box-shadow: none; padding: 0; }
+#board:has(.timeline) > .container > .row > div { max-width: 100%; flex: 0 0 100%; }
+.timeline { --axis: 30px; --gap: 42px; position: relative; max-width: 52rem; margin: 1rem auto; }
+/* Tail: gets thinner and fades towards the bottom, as long as the list */
+.timeline::before { content: ""; position: absolute; inset: 0 auto 0 calc(var(--axis) - 2.5px); width: 5px; clip-path: polygon(0 0, 100% 0, 56% 100%, 44% 100%);
+  background: linear-gradient(#fff6dc, #ecd28d 12%, rgba(217, 189, 114, 0.55) 60%, rgba(217, 189, 114, 0)); }
+/* Head and its glow */
+.timeline::after { content: ""; position: absolute; top: -30px; left: calc(var(--axis) - 30px); width: 60px; height: 60px; pointer-events: none;
+  background: radial-gradient(circle closest-side, #fffaf0 3px, transparent 4px), radial-gradient(circle closest-side, rgba(255, 243, 207, 0.85), rgba(236, 210, 141, 0.28) 25%, rgba(236, 210, 141, 0)); }
+.timeline ol { margin: 0; padding: 0 0 6rem calc(var(--axis) + var(--gap)); list-style: none; }
+.timeline li + li { margin-top: 1.75rem; }
+.timeline h2 { margin: 0 0 0.75rem; color: var(--gold-light); font-size: 1.75rem; }
+.timeline li + li h2 { margin-top: 2.5rem; }
+.entry { position: relative; padding: 1.25rem 1.5rem; background: var(--board-bg-color); border-radius: 0.5rem; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+/* Open circle on the tail, and the line from it to the card */
+.entry::before, .entry::after { content: ""; position: absolute; top: 50%; }
+.entry::after { right: 100%; width: calc(var(--gap) - 5px); height: 1px; background: rgba(217, 189, 114, 0.35); }
+.entry::before { box-sizing: border-box; z-index: 1; left: calc(var(--gap) * -1 - 5.5px); width: 11px; height: 11px; margin-top: -5px; border: 1.6px solid #ecd28d; border-radius: 50%; background: #081a33; }
+.entry:hover::before { background: #ecd28d; }
+.entry p { margin: 0; }
+.entry h3 { margin: 0.35rem 0; font-size: 1.2rem; line-height: 1.4; text-wrap: balance; }
+.entry h3 a { color: var(--post-heading-color); }
+.entry h3 a:hover { color: var(--gold-text); }
+.entry .entry-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; color: var(--gold-text); font-size: 0.9rem; }
+.entry-kind { padding: 0 0.6rem; border: 1px solid var(--gold); border-radius: 1rem; font-size: 0.8rem; }
+@media (max-width: 767px) {
+  .timeline { --axis: 10px; --gap: 22px; margin: 1rem 0.75rem; }
+  .entry { padding: 1rem; }
+  .entry h3 { font-size: 1.05rem; text-wrap: wrap; }
+  .entry .entry-top { gap: 0.25rem; font-size: 0.8rem; }
+  .entry-kind { padding: 0 0.4rem; font-size: 0.7rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline::after { animation: glow 4s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: 1; } to { opacity: 0.8; } }
+}

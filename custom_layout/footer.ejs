@@ -17,9 +17,11 @@ const contacts = me.links.filter((l) => !l.main)
       </div>
     </div>
     <div class="footer-cols">
-      <nav aria-label="Projects">
-        <h2>Projects</h2>
-        <% site.posts.sort('-date').each((p) => { %><a href="<%= url_for(p.path) %>"><%= p.project || p.title %></a><% }) %>
+      <nav aria-label="Experience and projects">
+        <% [['Experience', (p) => p.section !== 'project'], ['Projects', (p) => p.section === 'project']].forEach(([name, belongs]) => { %>
+        <h2><%= name %></h2>
+        <% site.posts.sort('-date').filter(belongs).each((p) => { %><a href="<%= url_for(p.path) %>"><%= p.project || p.title %></a><% }) %>
+        <% }) %>
       </nav>
       <nav aria-label="Topics">
         <h2>Topics</h2>

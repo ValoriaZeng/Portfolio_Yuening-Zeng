@@ -6,6 +6,10 @@ page.banner_img = theme.index.banner_img
 page.banner_img_height = theme.index.banner_img_height
 page.banner_mask_alpha = theme.index.banner_mask_alpha
 const me = site.data.profile
+// Posts with "section: project" in their front matter go under Projects, all others under Experience
+const all = site.posts.sort('-date')
+const isProject = (p) => p.section === 'project'
+const sections = [['Experience', all.filter((p) => !isProject(p))], ['Projects', all.filter(isProject)]]
 const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
 %>
 <h1 class="sr-only"><%= config.title %></h1>
@@ -35,9 +39,10 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
   </aside>
 
   <div class="home-main">
-  <section class="home-projects" aria-label="Projects">
-    <h2 class="home-title">Projects</h2>
-    <% page.posts.each((post) => { %>
+  <% sections.forEach(([name, posts]) => { if (posts.length) { %>
+  <section class="home-projects" aria-label="<%= name %>">
+    <h2 class="home-title"><%= name %></h2>
+    <% posts.forEach((post) => { %>
       <article class="project">
         <% if (post.index_img) { %>
           <a class="project-img" href="<%= url_for(post.path) %>"><img src="<%= url_for(post.index_img) %>" alt="<%= post.index_img_alt || post.title %>"></a>
@@ -52,8 +57,8 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
         </div>
       </article>
     <% }) %>
-    <%- partial('_partials/paginator') %>
   </section>
+  <% } }) %>
 
   <% if (me.honors && me.honors.length) { %>
   <section class="home-honors" aria-label="Honors">

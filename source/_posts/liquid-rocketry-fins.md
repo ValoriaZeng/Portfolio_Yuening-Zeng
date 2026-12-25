@@ -3,6 +3,7 @@ title: "Liquid Rocketry at Illinois | Materials and Structures Engineer"
 date: 2026-12-24 18:00:00
 project: Composite Fin Analysis and Rocket Airframe Design
 period: Sep 2025 – Jun 2026
+start: "2025-09"
 index_img: /img/lri/cover.jpg
 index_img_alt: Rocket fins with a carbon fiber layup curing under a vacuum bag
 categories:

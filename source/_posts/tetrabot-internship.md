@@ -1,8 +1,9 @@
 ---
 title: "TetraBot – Humanoid Robotics Division | Mechanical Engineering Intern"
-date: 2026-12-24 19:00:00
+date: 2026-12-24 20:00:00
 project: Humanoid Robot Torso Analysis and Mechanical Design
 period: Jul 2026 – Aug 2026
+start: "2026-07"
 categories:
   - Simulation & Design
 tags:
