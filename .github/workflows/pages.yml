@@ -19,6 +19,8 @@ jobs:
           node-version: "20"
       - run: rm -rf node_modules
       - run: npm install
+      # Build from scratch: the repository still holds an old public folder
+      - run: ./node_modules/.bin/hexo clean
       - run: ./node_modules/.bin/hexo generate
       - uses: actions/upload-pages-artifact@v3
         with:
