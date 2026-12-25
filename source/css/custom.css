@@ -73,13 +73,12 @@ body:has(article.post-content) #subtitle::after {
 .home h2, .home h3 { margin: 0; color: var(--post-heading-color); }
 .home-main, .home-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .home-side { order: 2; }
-.honors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-@media (min-width: 1700px) { .honors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 575px) { .honors { grid-template-columns: minmax(0, 1fr); } }
-.honor { padding: 1rem; border: 1px solid rgba(113, 128, 150, 0.45); border-radius: 0.375rem; }
-.honor h3 { margin-bottom: 0.25rem; font-size: 1.1rem; }
-.honor p { font-size: 0.9rem; }
-.honor-img { display: block; margin-bottom: 1rem; }
+.honors { display: grid; gap: 1rem; }
+.honor { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
+.honor + .honor { padding-top: 1rem; border-top: 1px solid rgba(113, 128, 150, 0.45); }
+.honor h3 { margin-bottom: 0.25rem; font-size: 1.05rem; }
+.honor p { font-size: 0.85rem; line-height: 1.4; }
+.honor-img { display: block; }
 .honor-img img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
 .home .home-title { font-size: 1.5rem; margin-bottom: 1.25rem; }
 
@@ -150,8 +149,8 @@ body:has(article.post-content) #subtitle::after {
   .home-main, .home-side { display: contents; }
   .home-projects, .home-honors, .home-me, .home-skills { padding: 1.25rem; }
   .home-projects { order: 1; }
-  .home-honors { order: 2; }
-  .home-skills { order: 3; }
+  .home-skills { order: 2; }
+  .home-honors { order: 3; }
   .home-me {
     display: grid;
     grid-template-columns: 6rem 1fr;
@@ -392,7 +391,7 @@ body:has(article.post-content) #banner .post-meta { margin: 0 !important; }
 }
 /* The right column stays in view while the longer left one scrolls */
 @media (min-width: 1400px) and (min-height: 880px) {
-  .home-side { position: sticky; top: 5rem; }
+  .home-side { position: sticky; top: min(5rem, calc(100vh - var(--side-height, 0px) - 1.5rem)); }
 }
 /* Wide right column: photo beside the name, buttons in one row, skills in two columns */
 @container (min-width: 25rem) {
@@ -494,18 +493,19 @@ body:has(.skills) #subtitle::after, body:has(.skills) #banner .typed-cursor { di
 .home .word-cloud a { font-size: calc(0.4rem + var(--size) * 1.9rem); }
 
 /* Home page as a journey (home_layout: journey): the meteor flies up from Past through Now to Next */
-.journey { --axis: 14px; --gap: 38px; --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5 14.4 9.6 22.5 12 14.4 14.4 12 22.5 9.6 14.4 1.5 12 9.6 9.6Z' fill='%23081a33' stroke='%23ecd28d' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.journey { --axis: 36px; --gap: 44px; --star-size: 24px; }
 .home .journey h2 { margin-bottom: 1rem; padding-left: calc(var(--axis) + var(--gap)); color: var(--gold-light); font-size: 1.75rem; line-height: 1; }
 .journey h2 small { margin-left: 0.5rem; color: #d5dbe5; font-size: 1rem; font-weight: 400; }
 /* Next: stars that are not reached yet, joined like a constellation */
-.journey-next { position: relative; padding-bottom: 2.25rem; }
-.journey-next::before { content: ""; position: absolute; top: 4.1rem; bottom: 0; left: calc(var(--axis) - 1px); border-left: 2px dotted rgba(236, 210, 141, 0.55); }
-.journey-next ul { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
-.journey-next ul::before { content: ""; position: absolute; top: 0; left: var(--axis); width: 66.67%; height: 28px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 28' preserveAspectRatio='none'%3E%3Cpath d='M0 18 100 8 200 18' fill='none' stroke='%23ecd28d' stroke-opacity='.55' stroke-width='2' stroke-dasharray='0 6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
-.journey-next li { position: relative; padding: 34px 0.5rem 0 calc(var(--axis) + 1rem); }
-.journey-next li::before { content: ""; position: absolute; top: 6px; left: calc(var(--axis) - 12px); width: 24px; height: 24px; background: var(--star); }
-.journey-next li:nth-child(2)::before { top: -4px; }
+.journey-next { padding-bottom: 2.5rem; }
+/* Goals: dashed cards of equal height, each with a star beside it */
+.journey-next ul { --row-gap: 1.25rem; display: grid; grid-auto-rows: 1fr; gap: var(--row-gap); margin: 0; padding: 0; list-style: none; }
+.journey-next li { position: relative; display: grid; padding-left: calc(var(--axis) + var(--gap)); }
+.goal { display: grid; align-content: center; padding: 1rem 1.5rem; border: 1px dashed rgba(236, 210, 141, 0.65); border-radius: 0.5rem; }
+.star { position: absolute; z-index: 1; top: 50%; left: calc((var(--axis) + var(--gap)) * var(--x)); width: var(--star-size); height: var(--star-size); margin: calc(var(--star-size) / -2); background: #f6e3ae; clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%); }
+.star-line { position: absolute; top: 50%; left: 0; width: calc(var(--axis) + var(--gap)); height: calc(100% + var(--row-gap)); overflow: visible; pointer-events: none; }
+.star-line.last { height: calc(50% + 2.5rem + 0.875rem); }
+.star-line line { stroke: rgba(236, 210, 141, 0.6); stroke-width: 1.5; stroke-dasharray: 4 5; }
 .home .journey-next h3 { color: #fff; font-size: 1.05rem; line-height: 1.4; }
 .journey-next p { color: #d5dbe5; font-size: 0.95rem; line-height: 1.45; }
 /* Now is the head of the meteor, Past its tail */
@@ -514,16 +514,12 @@ body:has(.skills) #subtitle::after, body:has(.skills) #banner .typed-cursor { di
 .journey .project { position: relative; margin: 0 0 1.25rem calc(var(--axis) + var(--gap)); padding: 1.5rem; border: 0; background: var(--board-bg-color); border-radius: 0.5rem; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
 .journey .entry-kind { display: inline-block; margin-bottom: 0.35rem; color: var(--gold-text); }
 @media (max-width: 991px) {
-  .journey { --axis: 8px; --gap: 20px; order: 1; }
+  .journey { --axis: 14px; --gap: 17px; --star-size: 18px; order: 1; }
+  .goal { padding: 0.875rem 1.25rem; }
   .journey .project { padding: 1.25rem; }
 }
 @media (max-width: 767px) {
   .journey h2 small { font-size: 0.9rem; }
-  .journey-next::before { top: 3rem; }
-  .journey-next ul { grid-auto-flow: row; gap: 0.75rem; }
-  .journey-next ul::before { display: none; }
-  .journey-next li { padding: 0 0 0 calc(var(--axis) + var(--gap)); }
-  .journey-next li::before, .journey-next li:nth-child(2)::before { top: 0; }
 }
 
 /* "Organization | Role" (helper split_bar): the bar is cut off when a part starts a line */
@@ -533,8 +529,8 @@ body:has(.skills) #subtitle::after, body:has(.skills) #banner .typed-cursor { di
 .project-period .part:last-child { white-space: nowrap; }
 a.split:focus-visible { text-decoration: underline; }
 
-/* An honor without a picture takes a full row */
-.honor:not(:has(img)) { grid-column: 1 / -1; }
+/* An honor without a picture */
+.honor:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
 
 /* Long picture captions: room between the lines */
 .markdown-body figcaption.image-caption, .markdown-body .image-caption { line-height: 1.5 !important; }

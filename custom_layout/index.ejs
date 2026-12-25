@@ -38,6 +38,26 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
     <% }) } %>
     <a class="home-more" href="<%= url_for('/skills/') %>">More about my skills</a>
   </section>
+
+  <% if (me.honors && me.honors.length) { %>
+  <section class="home-honors" aria-label="Honors">
+    <h2 class="home-title">Honors</h2>
+    <div class="honors">
+      <% me.honors.forEach((h) => { %>
+        <div class="honor">
+          <% if (h.image) { %>
+            <a class="honor-img" href="<%= url_for(h.image) %>" target="_blank" rel="noopener"><img src="<%= url_for(h.image) %>" alt="<%= h.alt || h.title + ' certificate' + (h.date ? ', ' + h.date : '') %>" loading="lazy"></a>
+          <% } %>
+          <div>
+          <h3><%= h.title %></h3>
+          <% if (h.from) { %><p><%= h.from %></p><% } %>
+          <% if (h.date) { %><p><%= h.date %></p><% } %>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
   </aside>
 
   <div class="home-main">
@@ -67,7 +87,16 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
     <section class="journey-next" aria-labelledby="next">
       <h2 id="next">Next <small>where I am heading</small></h2>
       <ul>
-        <% (me.next || []).forEach((n) => { %><li><h3><%= n.title %></h3><p><%= n.text %></p></li><% }) %>
+        <% // One star per goal, left and right of the meteor (positions in % of the space beside the cards);
+           // the dotted line leads to the next star, from the last one to the meteor
+           const next = me.next || [], starX = (i) => [30, 75, 15][i % 3] + '%'
+           next.forEach((n, i) => { const last = i === next.length - 1 %>
+        <li>
+          <svg class="star-line<%= last ? ' last' : '' %>" aria-hidden="true"><line x1="<%= starX(i) %>" y1="0" x2="<%= last ? '45%' : starX(i + 1) %>" y2="100%"/></svg>
+          <span class="star" style="--x: <%= parseInt(starX(i)) / 100 %>" aria-hidden="true"></span>
+          <div class="goal"><h3><%= n.title %></h3><p><%= n.text %></p></div>
+        </li>
+        <% }) %>
       </ul>
     </section>
     <div class="journey-tail meteor">
@@ -97,23 +126,12 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
     <% posts.forEach((post) => card(post)) %>
   </section>
   <% } }) } %>
-
-  <% if (me.honors && me.honors.length) { %>
-  <section class="home-honors" aria-label="Honors">
-    <h2 class="home-title">Honors</h2>
-    <div class="honors">
-      <% me.honors.forEach((h) => { %>
-        <div class="honor">
-          <% if (h.image) { %>
-            <a class="honor-img" href="<%= url_for(h.image) %>" target="_blank" rel="noopener"><img src="<%= url_for(h.image) %>" alt="<%= h.alt || h.title + ' certificate' + (h.date ? ', ' + h.date : '') %>" loading="lazy"></a>
-          <% } %>
-          <h3><%= h.title %></h3>
-          <% if (h.from) { %><p><%= h.from %></p><% } %>
-          <% if (h.date) { %><p><%= h.date %></p><% } %>
-        </div>
-      <% }) %>
-    </div>
-  </section>
-  <% } %>
   </div>
 </div>
+<script>
+// Height of the right column, so that it stops scrolling only when its end is visible (custom.css)
+(() => {
+  const side = document.querySelector('.home-side')
+  new ResizeObserver(() => side.style.setProperty('--side-height', side.offsetHeight + 'px')).observe(side)
+})()
+</script>

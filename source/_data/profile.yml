@@ -170,20 +170,20 @@ skills:
 # source/img/honors/ and add for example  image: /img/honors/deans-list-fall-2025.jpg
 honors:
   - title: Sportsmanship Award
-    from: "VEX Robotics World Championship, Design Division (VEX U), team CLNKR"
+    from: "VEX Robotics World Championship, team CLNKR"
     date: "2026"
     image: /img/honors/vex-sportsmanship-2026.jpg
-    alt: Metal trophy with a plate that reads VEX Robotics World Championship 2026, St. Louis, Sportsmanship Award
+    alt: Metal trophy with a plate that reads VEX Robotics World Championship 2026, St. Louis, Sportsmanship Award (VEX U, Design Division)
   - title: Dean's List
-    from: The Grainger College of Engineering, University of Illinois Urbana-Champaign
+    from: Grainger College of Engineering, UIUC
     date: Fall 2025
     image: /img/honors/deans-list-fall-2025.jpg
   - title: Dean's List
-    from: The Grainger College of Engineering, University of Illinois Urbana-Champaign
+    from: Grainger College of Engineering, UIUC
     date: Spring 2026
     image: /img/honors/deans-list-spring-2026.jpg
   - title: Friends of MatSE Scholarship
-    from: Department of Materials Science and Engineering, University of Illinois Urbana-Champaign
+    from: Materials Science and Engineering, UIUC
     date: 2026
     image: /img/honors/friends-of-matse-2026.jpg
 
