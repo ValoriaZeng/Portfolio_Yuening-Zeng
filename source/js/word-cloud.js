@@ -1,4 +1,4 @@
-// Packs the links on the Tags page into a word cloud, biggest word in the middle.
+// Packs the links on the Tags page and the home page into a word cloud, biggest word in the middle.
 // Without JavaScript they stay a normal centred list.
 (() => {
   const box = document.querySelector('.word-cloud');
@@ -11,7 +11,7 @@
     width = box.clientWidth;
     box.classList.add('packed');
     const wide = width > 600;
-    const stretch = wide ? 2 : 1; // wider than high on a computer
+    const stretch = wide ? 2 : box.closest('.home') ? 1.4 : 1; // wider than high on a computer and on the home page
     const gap = wide ? 6 : 4;
     const placed = [];
     words.forEach((a, i) => {

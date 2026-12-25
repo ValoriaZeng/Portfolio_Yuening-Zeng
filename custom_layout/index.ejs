@@ -30,35 +30,73 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
 
   <section class="home-skills" aria-label="Skills">
     <h2 class="home-title">Skills</h2>
-    <% me.skills.forEach((s) => { %>
+    <% if (me.home_skills === 'cloud') { %>
+    <%- partial('_partials/word-cloud', { hide: me.home_cloud_hide || [] }) %>
+    <% } else { me.skills.filter((s) => s.home !== false).forEach((s) => { %>
       <h3><%= s.group %></h3>
-      <ul><% s.items.forEach((i) => { %><li><%= i %></li><% }) %></ul>
-    <% }) %>
-    <a class="home-more" href="<%= url_for('/about/') %>">More about me</a>
+      <ul><% s.items.forEach((i) => { %><li><%= i.name %></li><% }) %></ul>
+    <% }) } %>
+    <a class="home-more" href="<%= url_for('/skills/') %>">More about my skills</a>
   </section>
   </aside>
 
   <div class="home-main">
-  <% sections.forEach(([name, posts]) => { if (posts.length) { %>
-  <section class="home-projects" aria-label="<%= name %>">
-    <h2 class="home-title"><%= name %></h2>
-    <% posts.forEach((post) => { %>
+  <% const card = (post, kind) => { %>
       <article class="project">
         <% if (post.index_img) { %>
           <a class="project-img" href="<%= url_for(post.path) %>"><img src="<%= url_for(post.index_img) %>" alt="<%= post.index_img_alt || post.title %>"></a>
         <% } %>
         <div class="project-text">
-          <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
-          <p class="project-period"><%= [post.project, post.period].filter(Boolean).join(" | ") %></p>
+          <% if (kind) { %><span class="entry-kind"><%= isProject(post) ? 'Project' : 'Experience' %></span><% } %>
+          <h3><a class="split" href="<%= url_for(post.path) %>"><%- split_bar(post.title.split(" | ")) %></a></h3>
+          <p class="project-period split"><%- split_bar([post.project, post.period]) %></p>
           <p><%= strip_html(post.description || post.excerpt || '') %></p>
           <div class="project-tags">
             <% post.tags.each((tag) => { %><a href="<%= url_for(tag.path) %>"><%= tag.name %></a><% }) %>
           </div>
         </div>
       </article>
-    <% }) %>
+  <% } %>
+  <% if (me.home_layout === 'journey') {
+    // Latest end first, then latest start: the last month in "period", for example "Sep 2025 – Jun 2026"
+    const end = (p) => Date.parse('1 ' + ((p.period || '').match(/[A-Z][a-z]{2} \d{4}$/) || [p.date.format('MMM YYYY')])[0])
+    const posts = all.toArray().sort((a, b) => end(b) - end(a) || String(b.start || '').localeCompare(String(a.start || '')))
+    const isNow = (p) => /present$/i.test(p.period || '')
+  %>
+  <div class="journey">
+    <section class="journey-next" aria-labelledby="next">
+      <h2 id="next">Next <small>where I am heading</small></h2>
+      <ul>
+        <% (me.next || []).forEach((n) => { %><li><h3><%= n.title %></h3><p><%= n.text %></p></li><% }) %>
+      </ul>
+    </section>
+    <div class="journey-tail meteor">
+      <section aria-labelledby="now">
+        <h2 id="now">Now <small>what I am working on</small></h2>
+        <% posts.filter(isNow).forEach((p) => card(p, true)) %>
+        <% (me.now || []).forEach((n) => { %>
+        <article class="project">
+          <div class="project-text">
+            <span class="entry-kind">Experience</span>
+            <h3 class="split"><%- split_bar(n.title.split(" | ")) %></h3>
+            <p class="project-period"><%= n.period %></p>
+            <p><%= n.text %></p>
+          </div>
+        </article>
+        <% }) %>
+      </section>
+      <section aria-labelledby="past">
+        <h2 id="past">Past <small>what I have built</small></h2>
+        <% posts.filter((p) => !isNow(p)).forEach((p) => card(p, true)) %>
+      </section>
+    </div>
+  </div>
+  <% } else { sections.forEach(([name, posts]) => { if (posts.length) { %>
+  <section class="home-projects" aria-label="<%= name %>">
+    <h2 class="home-title"><%= name %></h2>
+    <% posts.forEach((post) => card(post)) %>
   </section>
-  <% } }) %>
+  <% } }) } %>
 
   <% if (me.honors && me.honors.length) { %>
   <section class="home-honors" aria-label="Honors">
@@ -67,7 +105,7 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
       <% me.honors.forEach((h) => { %>
         <div class="honor">
           <% if (h.image) { %>
-            <a class="honor-img" href="<%= url_for(h.image) %>" target="_blank" rel="noopener"><img src="<%= url_for(h.image) %>" alt="<%= h.title %> certificate<%= h.date ? ', ' + h.date : '' %>" loading="lazy"></a>
+            <a class="honor-img" href="<%= url_for(h.image) %>" target="_blank" rel="noopener"><img src="<%= url_for(h.image) %>" alt="<%= h.alt || h.title + ' certificate' + (h.date ? ', ' + h.date : '') %>" loading="lazy"></a>
           <% } %>
           <h3><%= h.title %></h3>
           <% if (h.from) { %><p><%= h.from %></p><% } %>

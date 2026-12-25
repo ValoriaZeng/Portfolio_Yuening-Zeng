@@ -1,0 +1,37 @@
+<%
+// Text: "skills" in source/_data/profile.yml. The same list feeds the Skills block on the home page.
+page.banner_img = theme.tag.banner_img
+page.banner_img_height = theme.tag.banner_img_height
+page.banner_mask_alpha = theme.tag.banner_mask_alpha
+const post = (slug) => {
+  const found = site.posts.toArray().find((p) => p.slug === slug)
+  if (!found) throw new Error(`profile.yml: there is no post "${slug}"`)
+  return found
+}
+%>
+<div class="skills">
+  <% site.data.profile.skills.forEach((s) => {
+    const used = s.items.filter((i) => i.uses)
+    const also = s.items.filter((i) => !i.uses)
+  %>
+  <section class="skill-group">
+    <h2><%= s.group %></h2>
+    <dl>
+      <% used.forEach((i) => { %>
+      <div class="skill">
+        <dt><%= i.name %></dt>
+        <% i.uses.forEach((u) => { %>
+        <dd><span><%= u.text %></span><% if (u.post) { %> <a href="<%= url_for(post(u.post).path) %>"><%= u.link %></a><% } %></dd>
+        <% }) %>
+      </div>
+      <% }) %>
+      <% if (also.length) { %>
+      <div class="skill">
+        <dt>Also</dt>
+        <dd><%= also.map((i) => i.name).join(', ') %></dd>
+      </div>
+      <% } %>
+    </dl>
+  </section>
+  <% }) %>
+</div>

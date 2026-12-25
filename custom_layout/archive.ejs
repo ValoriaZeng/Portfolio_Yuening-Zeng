@@ -12,14 +12,14 @@ const start = (p) => String(p.start || p.date.format('YYYY-MM'))
 const posts = page.posts.toArray().sort((a, b) => start(b).localeCompare(start(a)))
 let year = ''
 %>
-<div class="timeline">
+<div class="timeline meteor">
   <ol>
     <% posts.forEach((post) => { const y = start(post).slice(0, 4) %>
     <li>
       <% if (y !== year) { year = y %><h2><%= y %></h2><% } %>
       <div class="entry">
         <p class="entry-top"><span><%= post.period || post.date.format('MMM YYYY') %></span><span class="entry-kind"><%= post.section === 'project' ? 'Project' : 'Experience' %></span></p>
-        <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+        <h3><a class="split" href="<%= url_for(post.path) %>"><%- split_bar(post.title.split(" | ")) %></a></h3>
         <% if (post.project) { %><p><%= post.project %></p><% } %>
       </div>
     </li>

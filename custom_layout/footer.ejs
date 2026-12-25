@@ -25,7 +25,8 @@ const contacts = me.links.filter((l) => !l.main)
       </nav>
       <nav aria-label="Topics">
         <h2>Topics</h2>
-        <% site.tags.sort('name').each((t) => { if (t.length) { %><a href="<%= url_for(t.path) %>"><%= t.name %></a><% } }) %>
+        <% me.footer_topics.forEach((name) => { const t = site.tags.findOne({ name }); if (t && t.length) { %><a href="<%= url_for(t.path) %>"><%= t.name %></a><% } }) %>
+        <a href="<%= url_for('/tags/') %>">All tags</a>
       </nav>
       <nav aria-label="Pages">
         <h2>Pages</h2>

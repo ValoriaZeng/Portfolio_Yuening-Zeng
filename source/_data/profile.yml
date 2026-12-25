@@ -12,14 +12,168 @@ links:
   - { text: Email, icon: icon-mail, url: "mailto:yzeng351@gatech.edu" }
   - { text: GitHub, icon: icon-github-fill, url: "https://github.com/ValoriaZeng" }
   - { text: LinkedIn, icon: icon-linkedin, url: "https://www.linkedin.com/in/yuening-zeng-aaba4637b/" }
+# Left column of the home page: "journey" for Next, Now and Past along a meteor (the menu then has no
+# Archives), "blocks" for Experience and Projects. Posts whose period ends in "Present" go under Now,
+# all others under Past.
+home_layout: journey
+# Next: what I want to do, best with three entries
+next:
+  - { title: CAE / Structures Engineer, text: "The role I am looking for: simulation backed by real tests" }
+  - { title: "Aerospace, UAVs, robotics", text: The industries I want to work in }
+  - { title: CFD research, text: Joining the Exascale CFD group at Georgia Tech in Jan 2027 }
+# Work under Now that has no post yet
+now:
+  - title: RoboRambler | Mechanical Team Member
+    period: Sep 2026 – Present
+    text: Dual-yaw turret, 3D-printed mounts, and carbon fiber plates for a RoboMaster sentry robot.
+
+# Skills block on the home page: "cloud" for the word cloud of the Tags page, "list" for the names
+# from the list below. home_cloud_hide: tags to leave out of the word cloud there
+home_skills: cloud
+home_cloud_hide: [YJSP, Unity]
+
+# Skills page, and the names for home_skills: list. "uses" is optional: skills without it go in the row
+# "Also". "post" is the file name of a post without .md, "link" the text of the link to it.
+# Groups with "home: false" are only on the Skills page.
 skills:
-  - { group: Simulation, items: ["Static FEA (SolidWorks, ANSYS)", MATLAB/Simulink] }
-  - { group: CAD, items: [SolidWorks, Siemens NX, Autodesk Fusion] }
-  - { group: Programming, items: [MATLAB, Python, C++, "C#", Java] }
+  - group: Simulation
+    items:
+      - name: Linear static analysis (FEA)
+        uses:
+          - text: "SolidWorks: a humanoid robot torso in four arm poses, with local mesh refinement."
+            post: tetrabot-internship
+            link: TetraBot
+          - text: "ANSYS: composite rocket fins with glass fiber plates and three carbon fiber layers."
+            post: liquid-rocketry-fins
+            link: Liquid Rocketry
+      - name: MATLAB/Simulink
+        uses:
+          - text: A 1-DOF rocket roll model with servo lag, delay, and canard free play.
+            post: yjsp-canard-roll-control
+            link: Yellow Jacket Space Program
+          - text: Control laws that command the aileron servos of a model rocket through an ESP8266.
+            post: engineering-open-house-hitl
+            link: Engineering Open House
+  - group: Analysis and Testing
+    home: false
+    items:
+      - name: Linearization and frequency-domain stability analysis
+        uses:
+          - text: "Linearized the roll loop at 131 flight points and checked phase and gain margins."
+            post: yjsp-canard-roll-control
+            link: Yellow Jacket Space Program
+      - name: Nonlinear time-domain simulation
+        uses:
+          - text: "Ran a full-flight simulation and tested the effects of delay and backlash."
+            post: yjsp-canard-roll-control
+            link: Yellow Jacket Space Program
+      - name: Static load testing
+        uses:
+          - text: "Designed and built a test stand and loaded rocket fins to 100 lbf (445 N) without failure."
+            post: liquid-rocketry-fins
+            link: Liquid Rocketry
+  - group: CAD
+    items:
+      - name: SolidWorks
+        uses:
+          - text: Robot torso, mount for a six-axis arm, and inclined rail transitions.
+            post: tetrabot-internship
+            link: TetraBot
+      - name: Siemens NX
+        uses:
+          - text: Rocket airframe and outer body tube.
+            post: liquid-rocketry-fins
+            link: Liquid Rocketry
+          - text: A 3D-printed model rocket with four ailerons.
+            post: engineering-open-house-hitl
+            link: Engineering Open House
+      - name: Autodesk Fusion
+        uses:
+          - text: Drivetrain and intake of a VEX competition robot.
+            post: illini-vex-robotics
+            link: Illini VEX Robotics
+          - text: A 3D-printed mini-PC mount for the RoboRambler sentry robot.
+  - group: Design and Manufacturing
+    home: false
+    items:
+      - name: Design for manufacturing and assembly (DFMA)
+        uses:
+          - text: "Refined the CAD of glass fiber rocket parts to fix fit and tolerance issues."
+            post: liquid-rocketry-fins
+            link: Liquid Rocketry
+          - text: "Designed the RoboRambler mini-PC mount around strength, ease of assembly, connector access, and cable clearance."
+      - name: 3D printing
+        uses:
+          - text: "Printed a model rocket and the frame of a wind tunnel test section."
+            post: engineering-open-house-hitl
+            link: Engineering Open House
+          - text: "Made VEX robot parts 67% lighter by changing from aluminum to carbon fiber reinforced ABS (ABS-CF)."
+            post: illini-vex-robotics
+            link: Illini VEX Robotics
+      - name: Composite fabrication
+        uses:
+          - text: "Made and assembled glass and carbon fiber rocket parts."
+            post: liquid-rocketry-fins
+            link: Liquid Rocketry
+      - name: Wiring and integration
+        uses:
+          - text: "Mounted and wired a six-axis robotic arm and programmed its motion sequences."
+            post: tetrabot-internship
+            link: TetraBot
+      - name: Product lifecycle management (PLM)
+        uses:
+          - text: "Used PLM workflows for document control, change requests, and design releases."
+            post: tetrabot-internship
+            link: TetraBot
+  - group: Programming
+    items:
+      - name: MATLAB
+        uses:
+          - text: Gain design and stability analysis for canard roll control.
+            post: yjsp-canard-roll-control
+            link: Yellow Jacket Space Program
+      - name: Python
+        uses:
+          - text: Flight software for canard roll control, in development with the team.
+            post: yjsp-canard-roll-control
+            link: Yellow Jacket Space Program
+      - name: C++
+      - name: "C#"
+        uses:
+          - text: "Visual novel game in Unity, with branching dialogue, scoring, and saved results."
+            post: designing-future-visual-novel
+            link: Designing Future
+      - name: Java
+  - group: Leadership and Teamwork
+    home: false
+    items:
+      - name: Team leadership
+        uses:
+          - text: "Lead a three-member controls team."
+            post: yjsp-canard-roll-control
+            link: Yellow Jacket Space Program
+          - text: "Led the team that built a flight control demonstrator."
+            post: engineering-open-house-hitl
+            link: Engineering Open House
+      - name: Cross-team collaboration
+        uses:
+          - text: "Work with the simulation team on a 6-DOF flight simulation."
+            post: yjsp-canard-roll-control
+            link: Yellow Jacket Space Program
+      - name: Technical communication
+        uses:
+          - text: "Presented the demonstrator to 500+ visitors."
+            post: engineering-open-house-hitl
+            link: Engineering Open House
 
 # Honors block on the home page. "from", "date" and "image" are optional. For a picture, put it in
 # source/img/honors/ and add for example  image: /img/honors/deans-list-fall-2025.jpg
 honors:
+  - title: Sportsmanship Award
+    from: "VEX Robotics World Championship, Design Division (VEX U), team CLNKR"
+    date: "2026"
+    image: /img/honors/vex-sportsmanship-2026.jpg
+    alt: Metal trophy with a plate that reads VEX Robotics World Championship 2026, St. Louis, Sportsmanship Award
   - title: Dean's List
     from: The Grainger College of Engineering, University of Illinois Urbana-Champaign
     date: Fall 2025
@@ -36,14 +190,17 @@ honors:
 # Animated night sky behind every page. Set to false to turn it off.
 starfield: true
 
-# Tags page: how big each tag is in the word cloud, 1 (small) to 5 (big).
+# Tags in the footer, in this order. "All tags" below them leads to the Tags page
+footer_topics: [FEA, ANSYS, SolidWorks, MATLAB/Simulink, Controls]
+
+# Word cloud on the Tags page and the home page: how big each tag is, 1 (small) to 5 (big).
 # Tags that are not listed get 2. A tag also grows with every further post that uses it.
 tag_sizes:
   FEA: 4
   MATLAB/Simulink: 3
-  ANSYS: 3
+  ANSYS: 5
   Controls: 3
-  SolidWorks: 3
+  SolidWorks: 5
   Composites: 2
   Siemens NX: 2
   Robotics: 2

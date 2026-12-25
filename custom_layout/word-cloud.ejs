@@ -1,0 +1,13 @@
+<%
+// Word cloud of all tags, on the Tags page and on the home page. "hide": tags to leave out
+// Size: tag_sizes in source/_data/profile.yml, plus one step for every further post
+const sizes = site.data.profile.tag_sizes || {}
+const tags = site.tags.filter((t) => t.length && !hide.includes(t.name)).map((t) => ({ name: t.name, path: t.path, posts: t.length, score: (sizes[t.name] || 2) + t.length - 1 }))
+tags.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
+const top = tags.length ? tags[0].score : 1
+%>
+<div class="text-center tagcloud word-cloud">
+  <% tags.forEach((t) => { %><a href="<%= url_for(t.path) %>" style="--size: <%= (t.score / top).toFixed(2) %>" title="<%= t.posts %> post<%= t.posts > 1 ? 's' : '' %>"><%= t.name %></a>
+  <% }) %>
+</div>
+<script defer src="<%= url_for('/js/word-cloud.js') %>"></script>
