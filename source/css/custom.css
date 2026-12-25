@@ -535,3 +535,6 @@ a.split:focus-visible { text-decoration: underline; }
 
 /* An honor without a picture takes a full row */
 .honor:not(:has(img)) { grid-column: 1 / -1; }
+
+/* Long picture captions: room between the lines */
+.markdown-body figcaption.image-caption, .markdown-body .image-caption { line-height: 1.5 !important; }

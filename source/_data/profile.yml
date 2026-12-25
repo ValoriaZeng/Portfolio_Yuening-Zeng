@@ -30,7 +30,7 @@ now:
 # Skills block on the home page: "cloud" for the word cloud of the Tags page, "list" for the names
 # from the list below. home_cloud_hide: tags to leave out of the word cloud there
 home_skills: cloud
-home_cloud_hide: [YJSP, Unity]
+home_cloud_hide: [YJSP, Unity, "C#", 3D Printing, Autodesk Fusion]
 
 # Skills page, and the names for home_skills: list. "uses" is optional: skills without it go in the row
 # "Also". "post" is the file name of a post without .md, "link" the text of the link to it.
@@ -198,10 +198,14 @@ footer_topics: [FEA, ANSYS, SolidWorks, MATLAB/Simulink, Controls]
 tag_sizes:
   FEA: 4
   MATLAB/Simulink: 3
-  ANSYS: 5
+  ANSYS: 3
   Controls: 3
-  SolidWorks: 5
+  SolidWorks: 3
   Composites: 2
   Siemens NX: 2
-  Robotics: 2
+  Robotics: 1
   YJSP: 1
+  3D Printing: 1
+  Autodesk Fusion: 1
+  "C#": 1
+  Unity: 1

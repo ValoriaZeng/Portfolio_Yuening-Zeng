@@ -5,7 +5,7 @@ project: Drivetrain and Intake Design for a Competition Robot
 period: Sep 2025 – Apr 2026
 start: "2025-09"
 index_img: /img/vex/cover.jpg
-index_img_alt: Black 3D-printed VEX robot with intake wheels at the front
+index_img_alt: VEX robot with Illini VEX Robotics and CLNKR plates and a 2026 World Championship medal, behind the CLNKR team sign and a controller
 categories:
   - Simulation & Design
 tags:
@@ -34,3 +34,5 @@ I worked on the structure and materials of our VEX U robot. Our team started in 
 </div>
 
 ![The Sportsmanship Award went to our team, CLNKR.](/img/vex/award-announcement.jpg)
+
+![Our robot behind the sign my teammates signed. The charms on it are gifts from friends on other teams, from my four years in VEX.](/img/vex/team-sign.jpg)
