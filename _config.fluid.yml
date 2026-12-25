@@ -1005,8 +1005,8 @@ tag:
 #---------------------------
 about:
   enable: true
-  banner_img: /img/background.jpg
-  banner_img_height: 60
+  banner_img: /img/about-banner.webp
+  banner_img_height: 33
   banner_mask_alpha: 0.3
   avatar: /img/头像.jpg
   name: "Yuening Zeng"
