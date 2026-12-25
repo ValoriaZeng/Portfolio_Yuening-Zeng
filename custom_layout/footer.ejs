@@ -38,3 +38,10 @@ const contacts = me.links.filter((l) => !l.main)
   </div>
   <p class="footer-copy">&copy; <%= new Date().getFullYear() %> <%= me.name %></p>
 </div>
+<script>
+  // Mark the current page in the menu (gold line in custom.css)
+  document.querySelectorAll('#navbar .nav-link[href]').forEach((a) => {
+    const home = a.pathname === '<%= url_for('/') %>'
+    if (home ? location.pathname === a.pathname : location.pathname.startsWith(a.pathname)) a.setAttribute('aria-current', 'page')
+  })
+</script>

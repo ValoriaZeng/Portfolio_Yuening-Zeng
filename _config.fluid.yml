@@ -121,7 +121,7 @@ fun_features:
   progressbar:
     enable: true
     height_px: 3
-    color: "#29d"
+    color: "#c9ae5d"
     # See: https://github.com/rstacruz/nprogress
     options: { showSpinner: false, trickleSpeed: 100 }
 
@@ -143,12 +143,12 @@ color:
   body_bg_color: "#eee"
   # 暗色模式下的 body 背景色，下同
   # Color in dark mode, the same below
-  body_bg_color_dark: "#181c27"
+  body_bg_color_dark: "#081a33"
 
   # 顶部菜单背景色
   # Color of navigation bar background
-  navbar_bg_color: "#2f4154"
-  navbar_bg_color_dark: "#1f3144"
+  navbar_bg_color: "#0b2545"
+  navbar_bg_color_dark: "#0b2545"
 
   # 顶部菜单字体色
   # Color of navigation bar text
@@ -173,7 +173,7 @@ color:
   # 主面板背景色
   # Color of main board
   board_color: "#fff"
-  board_color_dark: "#252d38"
+  board_color_dark: "#11253f"
 
   # 文章正文字体色
   # Color of post text
@@ -182,28 +182,28 @@ color:
 
   # 文章正文字体色（h1 h2 h3...）
   # Color of Article heading (h1 h2 h3...)
-  post_heading_color: "#1a202c"
-  post_heading_color_dark: "#c4c6c9"
+  post_heading_color: "#0b2545"
+  post_heading_color_dark: "#e8ebf0"
 
   # 文章超链接字体色
   # Color of post link
-  post_link_color: "#0366d6"
-  post_link_color_dark: "#1589e9"
+  post_link_color: "#1d4f91"
+  post_link_color_dark: "#8db8ec"
 
   # 超链接悬浮时字体色
   # Color of link when hovering
-  link_hover_color: "#30a9de"
-  link_hover_color_dark: "#30a9de"
+  link_hover_color: "#7a6118"
+  link_hover_color_dark: "#e6cf87"
 
   # 超链接悬浮背景色
   # Color of link background when hovering
   link_hover_bg_color: "#f8f9fa"
-  link_hover_bg_color_dark: "#364151"
+  link_hover_bg_color_dark: "#1d3557"
 
   # 分隔线和表格边线的颜色
   # Color of horizontal rule and table border
   line_color: "#eaecef"
-  line_color_dark: "#435266"
+  line_color_dark: "#2c4566"
 
   # 滚动条颜色
   # Color of scrollbar
@@ -221,7 +221,7 @@ color:
   # 按钮悬浮背景色
   # Color of button when hovering
   button_hover_bg_color: "#f2f3f5"
-  button_hover_bg_color_dark: "#46647e"
+  button_hover_bg_color_dark: "#1d3557"
 
 # 主题字体配置
 # Font

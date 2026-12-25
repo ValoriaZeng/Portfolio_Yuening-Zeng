@@ -5,7 +5,7 @@
   const ctx = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const FRAME = 1000 / 30; // 30 frames per second is smooth enough and saves battery
-  let w, h, stars = [], meteor = null, nextMeteor = 4000, last = 0, timer = 0;
+  let w, h, stars = [], meteor = null, nextMeteor = 2500, last = 0, timer = 0;
 
   const makeStars = () => {
     const count = Math.min(320, Math.round(w * h / 5000));
@@ -18,7 +18,7 @@
         speed: 1.5 + depth * 5, // pixels per second
         phase: Math.random() * 6.28,
         twinkle: 0.5 + Math.random() * 1.3,
-        gold: Math.random() < 0.12
+        gold: Math.random() < 0.18
       };
     });
   };
@@ -54,7 +54,7 @@
     ctx.globalAlpha = 1;
     if (!dt) return;
     if (!meteor && now > nextMeteor) {
-      meteor = { x: w * (0.3 + Math.random() * 0.7), y: Math.random() * h * 0.3, age: 0 };
+      meteor = { x: w * (0.3 + Math.random() * 0.7), y: Math.random() * h * 0.3, age: 0, rgb: Math.random() < 1 / 3 ? '230,207,135' : '255,255,255' };
     }
     if (meteor) {
       meteor.age += dt;
@@ -62,15 +62,15 @@
       meteor.y += 230 * dt;
       const a = Math.sin(Math.min(meteor.age / 1.1, 1) * Math.PI) * 0.8;
       const tail = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x + 110, meteor.y - 49);
-      tail.addColorStop(0, `rgba(255,255,255,${a})`);
-      tail.addColorStop(1, 'rgba(255,255,255,0)');
+      tail.addColorStop(0, `rgba(${meteor.rgb},${a})`);
+      tail.addColorStop(1, `rgba(${meteor.rgb},0)`);
       ctx.strokeStyle = tail;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.moveTo(meteor.x, meteor.y);
       ctx.lineTo(meteor.x + 110, meteor.y - 49);
       ctx.stroke();
-      if (meteor.age > 1.1) { meteor = null; nextMeteor = now + 7000 + Math.random() * 8000; }
+      if (meteor.age > 1.1) { meteor = null; nextMeteor = now + 5000 + Math.random() * 4000; }
     }
   };
 

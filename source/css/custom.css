@@ -1,3 +1,12 @@
+/* Theme colours. Text on white uses the dark gold, text on navy the light gold.
+   --gold-text switches with light and dark mode (link_hover_color in _config.fluid.yml) */
+:root {
+  --navy: #0b2545;
+  --gold: #c9ae5d;
+  --gold-light: #e6cf87;
+}
+body { --gold-text: var(--link-hover-color); }
+
 #subtitle::after {
   content: "From CAD models to glass fiber layups — where mechanical design meets the shop floor.";
   display: block;
@@ -123,7 +132,8 @@ body:has(article.post-content) #subtitle::after {
   border-radius: 0.25rem;
   text-align: center;
 }
-.home-links a.main { background: #0b2545; border-color: #0b2545; color: #fff; }
+.home-links a.main { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
+.home-links a.main:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--navy); }
 .home-skills h3 { font-size: 0.95rem; margin: 1rem 0 0.5rem; }
 .home-skills ul { list-style: none; margin: 0; padding: 0; }
 
@@ -150,8 +160,8 @@ body:has(article.post-content) #subtitle::after {
 
 /* Home page banner: short navy band */
 body:has(.home) #banner {
-  background: #0b2545 !important;
-  border-bottom: 3px solid #b3a369;
+  background: var(--navy) !important;
+  border-bottom: 3px solid var(--gold);
 }
 body:has(.home) #banner .mask { background-color: transparent !important; }
 body:has(.home) .header-inner { height: 17rem !important; min-height: 0; }
@@ -173,8 +183,8 @@ body > main { flex: 1 0 auto; width: 100%; }
 body > footer { margin-top: 3rem; }
 .site-footer {
   padding-top: 2rem;
-  background: #0b2545;
-  border-top: 3px solid #b3a369;
+  background: var(--navy);
+  border-top: 3px solid var(--gold);
   color: #d5dbe5;
   font-size: 0.95rem;
 }
@@ -198,7 +208,7 @@ body > footer { margin-top: 3rem; }
 }
 .footer-icons a:hover { background: rgba(255, 255, 255, 0.15); }
 .footer-icons .iconfont { font-size: 1.25rem; line-height: 1; }
-.site-footer a:focus-visible { outline: 2px solid #b3a369; outline-offset: 2px; }
+.site-footer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .footer-cols {
   display: grid;
   grid-template-columns: 2fr 1.2fr 1fr 1.5fr;
@@ -301,3 +311,34 @@ body:has(.about-avatar) #banner .typed-cursor { display: none; }
 .markdown-body img[src*="/img/lri/"] { width: auto; max-height: 70vh; }
 /* One 4:3 and two square photos in a row of equal height */
 @media (min-width: 768px) { .photos-row { grid-template-columns: 4fr 3fr 3fr; } }
+
+/* Navy and gold: accents. The colours are at the top of this file */
+.home .home-title,
+.markdown-body h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(to right, var(--gold) 3rem, var(--line-color) 3rem) 1;
+}
+.home .project-period { color: var(--gold-text); }
+.home-skills li { border-color: var(--gold); }
+.project-tags a:hover, .home-links a:not(.main):hover, .project:hover .project-img { border-color: var(--gold); }
+.photo-stack > button { border-color: var(--gold); }
+.photo-stack > button:hover { background: rgba(201, 174, 93, 0.2); }
+#navbar .nav-link:hover, #navbar .navbar-brand:hover { color: var(--gold-light); }
+#navbar .nav-item > .nav-link:hover, #navbar .nav-link[aria-current] {
+  background: linear-gradient(var(--gold), var(--gold)) bottom / calc(100% - 1rem) 2px no-repeat;
+}
+body:has(#starfield) #toc a.tocbot-active-link { color: var(--gold-light); }
+body:has(#starfield) #toc a.tocbot-active-link::before { background-color: var(--gold-light); }
+.footer-cols h2 { color: var(--gold-light); }
+.footer-cols a:hover, .footer-cols a:focus-visible { color: var(--gold-light); }
+.footer-icons a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.project h3 a:not(:hover) { color: var(--post-heading-color); }
+.tagcloud a:not(:hover) { color: var(--post-heading-color) !important; }
+/* The sky also behind the titles of posts and list pages; About keeps its photo */
+body:has(#starfield):not(:has(.about-avatar)) #banner,
+body:has(#starfield):not(:has(.about-avatar)) #banner .mask { background: none !important; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) .header-inner { height: 17rem !important; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) #banner .banner-text { padding-top: 3rem; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) #board { margin-top: 1rem !important; }
+body:has(#starfield):not(:has(.about-avatar)):not(:has(.home)):not(:has(article.post-content)) #banner .scroll-down-bar { display: none; }
