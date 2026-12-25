@@ -31,7 +31,7 @@ I led a team that built a hardware-in-the-loop (HITL) flight control demonstrato
 
 ## Wind tunnel
 
-I **3D-printed** the parts of the test section frame and assembled the tunnel. The frame is made of short pieces bolted together, and it holds the clear walls. The ducts on both sides are cardboard, and a box fan moves the air.
+I **3D-printed** the parts of the test section frame and assembled the tunnel. The frame is made of short pieces bolted together, and it holds the clear walls. The ducts on both sides are cardboard, and a box fan moves the air. We used a **fog generator** to make the airflow visible during testing.
 
 <div class="photos photos-pair">
 <figure><a href="../../../../img/eoh/frame-parts.jpg" target="_blank" rel="noopener"><img src="../../../../img/eoh/frame-parts.jpg" alt="White 3D-printed corner and edge pieces on a wooden table" loading="lazy"></a><figcaption>3D-printed parts for the test section frame.</figcaption></figure>
@@ -41,8 +41,8 @@ I **3D-printed** the parts of the test section frame and assembled the tunnel. T
 ![The wind tunnel I assembled for the exhibit.](/img/eoh/wind-tunnel.jpg)
 
 <figure class="post-video">
-<video controls muted playsinline preload="metadata" poster="../../../../img/eoh/wind-tunnel-test.jpg" src="../../../../img/eoh/wind-tunnel-test.mp4" aria-label="Test run of the wind tunnel"></video>
-<figcaption>A test run of the wind tunnel.</figcaption>
+<video controls muted playsinline preload="metadata" poster="../../../../img/eoh/wind-tunnel-test.jpg" src="../../../../img/eoh/wind-tunnel-test.mp4" aria-label="Test run of the wind tunnel, with fog flowing around a gas cylinder"></video>
+<figcaption>A test run of the wind tunnel, with fog to show the airflow. The object inside is a gas cylinder from the workshop, used only for this video.</figcaption>
 </figure>
 
 ## Model rocket
