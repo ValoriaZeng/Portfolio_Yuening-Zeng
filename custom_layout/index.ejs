@@ -1,0 +1,76 @@
+<%
+if (theme.index.slogan.enable) {
+  page.subtitle = theme.index.slogan.text || config.subtitle || ''
+}
+page.banner_img = theme.index.banner_img
+page.banner_img_height = theme.index.banner_img_height
+page.banner_mask_alpha = theme.index.banner_mask_alpha
+const me = site.data.profile
+const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
+%>
+<h1 class="sr-only"><%= config.title %></h1>
+<div class="home">
+  <aside class="home-side">
+  <section class="home-me" aria-label="About me">
+    <img class="home-photo" src="<%= url_for(me.photo) %>" alt="<%= me.name %>">
+    <div class="home-id">
+      <h2><%= me.name %></h2>
+      <p><%= me.headline %></p>
+      <p class="home-note"><%= me.note %></p>
+    </div>
+    <p class="home-about"><%= me.about %></p>
+    <div class="home-links">
+      <% me.links.forEach((l) => { %><a class="<%= l.main ? 'main' : '' %>" href="<%= link(l.url) %>"<%- l.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"' %>><%= l.text %></a><% }) %>
+    </div>
+  </section>
+
+  <section class="home-skills" aria-label="Skills">
+    <h2 class="home-title">Skills</h2>
+    <% me.skills.forEach((s) => { %>
+      <h3><%= s.group %></h3>
+      <ul><% s.items.forEach((i) => { %><li><%= i %></li><% }) %></ul>
+    <% }) %>
+    <a class="home-more" href="<%= url_for('/about/') %>">More about me</a>
+  </section>
+  </aside>
+
+  <div class="home-main">
+  <section class="home-projects" aria-label="Projects">
+    <h2 class="home-title">Projects</h2>
+    <% page.posts.each((post) => { %>
+      <article class="project">
+        <% if (post.index_img) { %>
+          <a class="project-img" href="<%= url_for(post.path) %>"><img src="<%= url_for(post.index_img) %>" alt="<%= post.index_img_alt || post.title %>"></a>
+        <% } %>
+        <div class="project-text">
+          <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+          <p class="project-period"><%= [post.project, post.period].filter(Boolean).join(" | ") %></p>
+          <p><%= strip_html(post.description || post.excerpt || '') %></p>
+          <div class="project-tags">
+            <% post.tags.each((tag) => { %><a href="<%= url_for(tag.path) %>"><%= tag.name %></a><% }) %>
+          </div>
+        </div>
+      </article>
+    <% }) %>
+    <%- partial('_partials/paginator') %>
+  </section>
+
+  <% if (me.honors && me.honors.length) { %>
+  <section class="home-honors" aria-label="Honors">
+    <h2 class="home-title">Honors</h2>
+    <div class="honors">
+      <% me.honors.forEach((h) => { %>
+        <div class="honor">
+          <% if (h.image) { %>
+            <a class="honor-img" href="<%= url_for(h.image) %>" target="_blank" rel="noopener"><img src="<%= url_for(h.image) %>" alt="<%= h.title %> certificate<%= h.date ? ', ' + h.date : '' %>" loading="lazy"></a>
+          <% } %>
+          <h3><%= h.title %></h3>
+          <% if (h.from) { %><p><%= h.from %></p><% } %>
+          <% if (h.date) { %><p><%= h.date %></p><% } %>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+  <% } %>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+# Right column of the home page
+name: Yuening Zeng
+photo: /img/profile.jpg
+headline: "Materials Science and Engineering @ Georgia Tech"
+note: B.S. expected May 2029
+about: >-
+  I design, analyze, and build hardware for rockets and robots,
+  with a focus on structures, simulation, and controls. I am looking for
+  opportunities in aerospace, UAVs, and robotics.
+links:
+  - { text: Resume, url: /YueningZeng_Resume.pdf, main: true }
+  - { text: Email, icon: icon-mail, url: "mailto:yzeng351@gatech.edu" }
+  - { text: GitHub, icon: icon-github-fill, url: "https://github.com/ValoriaZeng" }
+  - { text: LinkedIn, icon: icon-linkedin, url: "https://www.linkedin.com/in/yuening-zeng-aaba4637b/" }
+skills:
+  - { group: Simulation, items: ["Static FEA (SolidWorks, ANSYS)", MATLAB/Simulink] }
+  - { group: CAD, items: [SolidWorks, Siemens NX, Autodesk Fusion] }
+  - { group: Programming, items: [MATLAB, Python, C++, "C#", Java] }
+
+# Honors block on the home page. "from", "date" and "image" are optional. For a picture, put it in
+# source/img/honors/ and add for example  image: /img/honors/deans-list-fall-2025.jpg
+honors:
+  - title: Dean's List
+    from: The Grainger College of Engineering, University of Illinois Urbana-Champaign
+    date: Fall 2025
+    image: /img/honors/deans-list-fall-2025.jpg
+  - title: Dean's List
+    from: The Grainger College of Engineering, University of Illinois Urbana-Champaign
+    date: Spring 2026
+    image: /img/honors/deans-list-spring-2026.jpg
+  - title: Friends of MatSE Scholarship
+    from: Department of Materials Science and Engineering, University of Illinois Urbana-Champaign
+    date: 2026
+    image: /img/honors/friends-of-matse-2026.jpg
+
+# Animated night sky behind every page. Set to false to turn it off.
+starfield: true

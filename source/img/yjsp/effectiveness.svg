@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 510" width="640" height="510" role="img" aria-label="Canard effectiveness changes about 80× in one flight" font-family="Arial, Helvetica, sans-serif" font-size="19">
+<rect width="640" height="510" fill="#ffffff"/>
+<text x="20.0" y="33.0" fill="#191919" font-size="23" font-weight="bold" text-anchor="start">Canard effectiveness changes about 80×</text>
+<text x="20.0" y="60.0" fill="#191919" font-size="23" font-weight="bold" text-anchor="start">in one flight</text>
+<text x="20.0" y="87.0" fill="#666666" font-size="18" font-weight="normal" text-anchor="start">Roll acceleration per unit canard deflection,</text>
+<text x="20.0" y="110.0" fill="#666666" font-size="18" font-weight="normal" text-anchor="start">relative to its lowest value in the control window</text>
+<line x1="92" x2="616" y1="436.0" y2="436.0" stroke="#e6e6e6"/>
+<text x="84.0" y="442.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="end">1×</text>
+<line x1="92" x2="616" y1="391.1" y2="391.1" stroke="#e6e6e6"/>
+<text x="84.0" y="397.1" fill="#666666" font-size="19" font-weight="normal" text-anchor="end">2×</text>
+<line x1="92" x2="616" y1="331.9" y2="331.9" stroke="#e6e6e6"/>
+<text x="84.0" y="337.9" fill="#666666" font-size="19" font-weight="normal" text-anchor="end">5×</text>
+<line x1="92" x2="616" y1="287.0" y2="287.0" stroke="#e6e6e6"/>
+<text x="84.0" y="293.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="end">10×</text>
+<line x1="92" x2="616" y1="242.1" y2="242.1" stroke="#e6e6e6"/>
+<text x="84.0" y="248.1" fill="#666666" font-size="19" font-weight="normal" text-anchor="end">20×</text>
+<line x1="92" x2="616" y1="182.9" y2="182.9" stroke="#e6e6e6"/>
+<text x="84.0" y="188.9" fill="#666666" font-size="19" font-weight="normal" text-anchor="end">50×</text>
+<line x1="92" x2="616" y1="138.0" y2="138.0" stroke="#e6e6e6"/>
+<text x="84.0" y="144.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="end">100×</text>
+<text x="92.0" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">0</text>
+<text x="150.2" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">5</text>
+<text x="208.4" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">10</text>
+<text x="266.7" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">15</text>
+<text x="324.9" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">20</text>
+<text x="383.1" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">25</text>
+<text x="441.3" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">30</text>
+<text x="499.6" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">35</text>
+<text x="557.8" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">40</text>
+<text x="616.0" y="462.0" fill="#666666" font-size="19" font-weight="normal" text-anchor="middle">45</text>
+<text x="354.0" y="494.0" fill="#191919" font-size="19" font-weight="normal" text-anchor="middle">Flight time (s)</text>
+<text x="24.0" y="287.0" fill="#191919" font-size="19" font-weight="normal" text-anchor="middle" transform="rotate(-90 24 287.0)">Relative effectiveness (log scale)</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="115.3,427.1 121.1,396.7 126.9,371.7 132.8,350.5 138.6,332.0 144.4,315.6 150.2,300.6 156.0,286.6 161.9,273.8 167.7,262.0 173.5,251.0 179.3,240.7 185.2,231.2 191.0,222.3 196.8,214.0 202.6,208.2 208.4,202.8 214.3,197.9 220.1,193.5 225.9,189.4 231.7,185.6 237.6,182.3 243.4,179.3 249.2,176.7 255.0,174.1 260.8,171.7 266.7,169.5 272.5,167.7 278.3,165.6 284.1,163.6 290.0,162.1 295.8,160.6 301.6,157.5 304.7,156.0 307.4,154.8 307.5,154.8 313.2,152.7 319.1,151.3 324.9,150.6 330.7,150.8 336.5,152.9 342.4,155.8 348.2,159.3 354.0,162.0 359.8,165.0 365.6,168.1 371.5,171.5 377.3,175.0 383.1,178.8 388.9,182.7 394.8,186.9 400.6,191.2 401.2,191.7 406.4,199.0 406.5,199.2 407.6,200.7 408.7,202.2 409.5,203.3 410.3,204.4 411.2,205.7 412.3,207.3 413.4,208.7 414.4,210.2 415.4,211.5 416.3,212.9 417.3,214.2 418.3,215.7 419.3,217.0 420.4,218.5 421.0,219.4 421.7,220.3 422.5,221.4 424.3,223.9 425.8,225.9 427.1,227.7 428.4,229.4 429.6,231.1 430.8,232.8 432.1,234.5 433.3,236.2 434.7,237.9 436.0,239.8 437.5,241.8 439.4,244.4 440.6,245.9 441.8,247.5 443.5,249.8 444.9,251.7 446.2,253.4 447.9,255.6 449.6,257.8 451.2,259.9 452.8,262.1 454.5,264.3 456.2,266.5 458.0,268.8 460.0,271.4 462.1,274.1 464.1,276.7 467.8,281.4 470.5,284.9 472.5,287.5 474.6,290.1 477.1,293.3 479.6,296.4 482.1,299.6 484.1,302.0 485.9,304.3 488.5,307.6 491.5,311.3 495.3,316.0 498.9,320.4 503.5,326.1 507.5,331.0 511.4,335.8 516.3,341.9 521.3,347.9 526.0,353.6 529.0,357.2 530.5,359.0 532.1,360.8 534.1,363.1 540.3,370.4 546.7,377.9 553.5,385.6 561.9,395.0 570.3,404.4 576.8,411.4 583.3,418.4 589.9,425.5 600.0,436.0"/>
+<circle cx="324.9" cy="150.6" r="5" fill="#257de0"/>
+<text x="324.9" y="238.6" fill="#191919" font-size="19" font-weight="normal" text-anchor="middle">Peak near max</text>
+<text x="324.9" y="261.6" fill="#191919" font-size="19" font-weight="normal" text-anchor="middle">dynamic pressure</text>
+</svg>

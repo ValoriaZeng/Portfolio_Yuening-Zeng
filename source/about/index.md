@@ -12,9 +12,10 @@ I am a passionate engineer actively seeking opportunities in the **Aerospace, UA
 - **Coursework:** Phase and Phase Diagram, Computer-Aided Design, Thermodynamics, Statics
 
 ## 🚀 Core Experiences
-- **Liquid Rocketry at Illinois:** HILT Responsible Engineer & Materials and Structure Engineer
-- **Illini VEX Robotics:** Structure and Materials Engineer
-- **Indie Game Development:** Interactive visual novel designer and programmer using C# and the Unity Engine
+- **TetraBot – Humanoid Robotics Division:** Mechanical Engineering Intern
+- **Yellow Jacket Space Program:** Canard Controls Responsible Engineer
+- **RoboRambler:** Mechanical Team Member
+- **Liquid Rocketry at Illinois:** Materials and Structures Engineer
 
 ## 📫 Get In Touch
 - **Email:** [yzeng351@gatech.edu](mailto:yzeng351@gatech.edu)
