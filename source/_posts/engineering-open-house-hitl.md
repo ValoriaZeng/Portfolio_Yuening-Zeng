@@ -34,8 +34,8 @@ I led a team that built a hardware-in-the-loop (HITL) flight control demonstrato
 I **3D-printed** the parts of the test section frame and assembled the tunnel. The frame is made of short pieces bolted together, and it holds the clear walls. The ducts on both sides are cardboard, and a box fan moves the air. We used a **fog generator** to make the airflow visible during testing.
 
 <div class="photos photos-pair">
-<figure><a href="../../../../img/eoh/frame-parts.jpg" target="_blank" rel="noopener"><img src="../../../../img/eoh/frame-parts.jpg" alt="White 3D-printed corner and edge pieces on a wooden table" loading="lazy"></a><figcaption>3D-printed parts for the test section frame.</figcaption></figure>
-<figure><a href="../../../../img/eoh/frame-assembly.jpg" target="_blank" rel="noopener"><img src="../../../../img/eoh/frame-assembly.jpg" alt="White and black printed pieces bolted into a box-shaped frame on a workbench" loading="lazy"></a><figcaption>Assembling the test section frame.</figcaption></figure>
+<figure><a href="../../../../img/eoh/frame-parts.jpg"><img src="../../../../img/eoh/frame-parts.jpg" alt="White 3D-printed corner and edge pieces on a wooden table" loading="lazy"></a><figcaption>3D-printed parts for the test section frame.</figcaption></figure>
+<figure><a href="../../../../img/eoh/frame-assembly.jpg"><img src="../../../../img/eoh/frame-assembly.jpg" alt="White and black printed pieces bolted into a box-shaped frame on a workbench" loading="lazy"></a><figcaption>Assembling the test section frame.</figcaption></figure>
 </div>
 
 ![The wind tunnel I assembled for the exhibit.](/img/eoh/wind-tunnel.jpg)

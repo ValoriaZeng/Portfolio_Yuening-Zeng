@@ -29,8 +29,8 @@ I worked on the structure and materials of our VEX U robot. Our team started in 
 - **World Championship.** Our team, CLNKR, received the **Sportsmanship Award** at the 2026 VEX Robotics World Championship.
 
 <div class="photos photos-pair">
-<figure><a href="../../../../img/vex/gears-and-intake.jpg" target="_blank" rel="noopener"><img src="../../../../img/vex/gears-and-intake.jpg" alt="Side of a robot with black 3D-printed gears, chains, and gray intake wheels" loading="lazy"></a><figcaption>Close-up of the side frame, gears, and chain drive.</figcaption></figure>
-<figure><a href="../../../../img/vex/robots-clnkr.jpg" target="_blank" rel="noopener"><img src="../../../../img/vex/robots-clnkr.jpg" alt="Two robots with CLNKR number plates and their controllers on a carpet" loading="lazy"></a><figcaption>Our two robots with CLNKR team plates. When our second robot had a problem, we adapted an aluminum one (right) to replace it.</figcaption></figure>
+<figure><a href="../../../../img/vex/gears-and-intake.jpg"><img src="../../../../img/vex/gears-and-intake.jpg" alt="Side of a robot with black 3D-printed gears, chains, and gray intake wheels" loading="lazy"></a><figcaption>Close-up of the side frame, gears, and chain drive.</figcaption></figure>
+<figure><a href="../../../../img/vex/robots-clnkr.jpg"><img src="../../../../img/vex/robots-clnkr.jpg" alt="Two robots with CLNKR number plates and their controllers on a carpet" loading="lazy"></a><figcaption>Our two robots with CLNKR team plates. When our second robot had a problem, we adapted an aluminum one (right) to replace it.</figcaption></figure>
 </div>
 
 ![The Sportsmanship Award went to our team, CLNKR.](/img/vex/award-announcement.jpg)

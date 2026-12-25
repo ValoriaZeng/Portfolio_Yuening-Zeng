@@ -435,7 +435,7 @@ body:has(article.post-content) #banner .post-meta { margin: 0 !important; }
 .entry::before, .entry::after, .journey .project::before, .journey .project::after { content: ""; position: absolute; top: 50%; }
 .entry::after, .journey .project::after { right: 100%; width: calc(var(--gap) - 5px); height: 1px; background: rgba(217, 189, 114, 0.35); }
 .entry::before, .journey .project::before { box-sizing: border-box; z-index: 1; left: calc(var(--gap) * -1 - 5.5px); width: 11px; height: 11px; margin-top: -5px; border: 1.6px solid #ecd28d; border-radius: 50%; background: #081a33; }
-.entry:hover::before, .journey .project:hover::before { background: #ecd28d; }
+.entry:hover::before { background: #ecd28d; }
 .entry p { margin: 0; }
 .entry h3 { margin: 0.35rem 0; font-size: 1.2rem; line-height: 1.4; text-wrap: balance; }
 .entry h3 a { color: var(--post-heading-color); }
@@ -522,6 +522,64 @@ body:has(.skills) #subtitle::after, body:has(.skills) #banner .typed-cursor { di
   .journey h2 small { font-size: 0.9rem; }
 }
 
+/* Meteor as a progress bar (script in custom_layout/index.ejs): dim track, gold tail down to the head.
+   --y is the way of the head from the top, --end the way to the last card, --part = y / end */
+.journey-tail.live { isolation: isolate; }
+.live.meteor::before { z-index: -1; opacity: 0.35; }
+.live.meteor::after { z-index: -1; transform: translateY(var(--y)); }
+.live .fill, .live .flow { position: absolute; z-index: -1; top: var(--head); left: calc(var(--axis) - 2.5px); width: 5px; }
+.live .fill { height: var(--end); transform: scaleY(var(--part)); transform-origin: top; clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  background: linear-gradient(rgba(217, 189, 114, 0.6), #ecd28d 60%, #fff6dc); }
+/* Soft lights that climb the line and fade at the top, one every 540px. --beat is the time between two of them:
+   four times the rhythm of the dotted line above (1.8s), so that both move in step */
+.journey { --beat: 7.2s; }
+.live .flow { height: var(--end); overflow: hidden; mask-image: linear-gradient(transparent, #000 70px); }
+.live .flow::before { content: ""; position: absolute; inset: 0 0 -540px; background: linear-gradient(rgba(255, 246, 222, 0), rgba(255, 246, 222, 0.95) 24px, rgba(236, 210, 141, 0.7) 80px, rgba(236, 210, 141, 0) 220px) 0 0 / 100% 540px; }
+.live .project::before { border-color: #8d8262; transition: background 0.4s, border-color 0.4s; }
+.live .project::after { transition: background 0.4s; }
+.live .project.passed::before { border-color: #ecd28d; background: #ecd28d; }
+.live .project.passed::after { background: rgba(236, 210, 141, 0.85); }
+@media (prefers-reduced-motion: no-preference) {
+  .live .project::before { animation: node-glint var(--beat) var(--pass, 0s) linear infinite; }
+  .live .project.pulse::before { animation: node-glint var(--beat) var(--pass, 0s) linear infinite, node-pulse 0.9s ease-out; }
+  .live .flow::before { animation: flow var(--beat) linear infinite; }
+  .star { animation: twinkle 3.4s ease-in-out infinite alternate; }
+  .journey-next li:nth-child(2) .star { animation-duration: 4.3s; animation-delay: -2s; }
+  .journey-next li:nth-child(3) .star { animation-duration: 2.9s; animation-delay: -1.2s; }
+  .star-line line { animation: star-line 1.8s linear infinite; }
+  :is(.journey.paused, body:has(.viewer[open]) .journey) *, :is(.journey.paused, body:has(.viewer[open]) .journey) .meteor::after, :is(.journey.paused, body:has(.viewer[open]) .journey) .flow::before, :is(.journey.paused, body:has(.viewer[open]) .journey) .project::before { animation-play-state: paused; }
+  @keyframes node-pulse { from { box-shadow: 0 0 0 0 rgba(236, 210, 141, 0.7); } to { box-shadow: 0 0 0 12px rgba(236, 210, 141, 0); } }
+  @keyframes node-glint { 0% { box-shadow: 0 0 8px 3px rgba(255, 236, 184, 0.75); } 14%, 100% { box-shadow: 0 0 8px 3px rgba(255, 236, 184, 0); } }
+  @keyframes flow { to { transform: translateY(-540px); } }
+  @keyframes twinkle { from { opacity: 1; transform: scale(1.1); } to { opacity: 0.5; transform: scale(0.8); } }
+  @keyframes star-line { to { stroke-dashoffset: 9; } }
+}
+
+/* Card under the mouse (or with the keyboard focus inside): lifted, gold frame and glow, and its circle and line
+   light up with it. Not on phones, where the look would stay after a tap */
+@media (hover: hover) {
+  .journey .project { transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
+  .journey .project::before, .journey .project::after { transition: background 0.2s, border-color 0.2s, outline-color 0.2s, transform 0.2s; }
+  .journey .project::before { outline: 4px solid transparent; }
+  .journey .project h3, .journey .project h3 a { transition: color 0.2s; }
+  .journey .project-img { overflow: hidden; }
+  .journey .project-img img, .star { transition: transform 0.2s; }
+  .goal { transition: border-color 0.2s; }
+  .journey .project:is(:hover, :has(:focus-visible)) { background: color-mix(in srgb, var(--board-bg-color), #ecd28d 7%); box-shadow: 0 0 0 1.5px var(--gold), 0 6px 26px rgba(236, 210, 141, 0.28); }
+  .journey .project:is(:hover, :has(:focus-visible)) h3, .journey .project:is(:hover, :has(:focus-visible)) h3 a { color: var(--gold-text); }
+  .journey .project:is(:hover, :has(:focus-visible))::before { border-color: #ecd28d; background: #ecd28d; outline-color: rgba(236, 210, 141, 0.35); }
+  .journey .project:is(:hover, :has(:focus-visible))::after { background: #ecd28d; }
+  .journey-next li:hover .goal { border-color: #ecd28d; }
+  .journey-next li:hover .star { background: #fff; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journey .project:is(:hover, :has(:focus-visible)) { transform: translateY(-4px); }
+  /* The circle and the line stay where they are */
+  .journey .project:is(:hover, :has(:focus-visible))::before, .journey .project:is(:hover, :has(:focus-visible))::after { transform: translateY(4px); }
+  .journey .project:is(:hover, :has(:focus-visible)) .project-img img { transform: scale(1.03); }
+  .journey-next li:hover .star { animation: none; opacity: 1; transform: scale(1.3); }
+}
+
 /* "Organization | Role" (helper split_bar): the bar is cut off when a part starts a line */
 .split { display: flex; flex-wrap: wrap; margin-left: -1.1em !important; clip-path: inset(0 0 0 1.1em); }
 .split .part { position: relative; padding-left: 1.1em; }
@@ -534,3 +592,28 @@ a.split:focus-visible { text-decoration: underline; }
 
 /* Long picture captions: room between the lines */
 .markdown-body figcaption.image-caption, .markdown-body .image-caption { line-height: 1.5 !important; }
+
+/* Pictures opened over the page (source/js/viewer.js) */
+.opens-viewer { cursor: zoom-in; }
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 1rem; border: 0; background: rgba(5, 15, 33, 0.96); color: #e8edf5; overscroll-behavior: contain; }
+.viewer[open] { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 1rem; }
+.viewer::backdrop { background: none; }
+.viewer-stage { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; min-height: 0; padding-top: 3.5rem; }
+.viewer-stage img { max-width: 100%; max-height: 100%; border-radius: 0.375rem; color: transparent; }
+.viewer-bar { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: 1rem; align-items: center; width: 100%; max-width: 52rem; min-height: 2.75rem; margin: 0 auto; }
+.viewer-bar p { grid-column: 2; margin: 0; text-align: center; font-size: 0.95rem; line-height: 1.5; }
+.viewer-next { grid-column: 3; }
+.viewer button { width: 2.75rem; height: 2.75rem; padding: 0.7rem; border: 1px solid rgba(236, 210, 141, 0.6); border-radius: 50%; background: #13233f; color: #fff; }
+.viewer button:hover, .viewer button:focus-visible { background: var(--gold); border-color: var(--gold); color: #081a33; outline: none; }
+.viewer button[hidden] { display: none; }
+.viewer svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.viewer .viewer-close { position: absolute; z-index: 1; top: 1rem; right: 1rem; }
+@media (min-width: 768px) {
+  .viewer { padding: 1.5rem; }
+  .viewer-stage { padding: 0 4rem; }
+  .viewer .viewer-close { top: 1.5rem; right: 1.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] { animation: viewer-in 0.2s ease-out; }
+  @keyframes viewer-in { from { opacity: 0; } }
+}

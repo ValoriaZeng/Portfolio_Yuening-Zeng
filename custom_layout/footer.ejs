@@ -48,3 +48,4 @@ const contacts = me.links.filter((l) => !l.main)
     if (home ? location.pathname === a.pathname : location.pathname.startsWith(a.pathname)) a.setAttribute('aria-current', 'page')
   })
 </script>
+<script defer src="<%= url_for('/js/viewer.js') %>"></script>

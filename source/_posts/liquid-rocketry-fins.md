@@ -62,9 +62,9 @@ The tube and the fin plates are glass fiber. The fins fit into slots and are bon
 I made and assembled composite parts for the rocket. Some parts did not fit the first time because of tolerances, so I went back and corrected the CAD design.
 
 <div class="photos photos-row">
-<figure><a href="../../../../img/lri/vacuum-bag.jpg" target="_blank" rel="noopener"><img src="../../../../img/lri/vacuum-bag.jpg" alt="Carbon fiber layup on the fins and body tube, sealed in a clear vacuum bag on a workbench" loading="lazy"></a><figcaption>The carbon fiber layup curing under a vacuum bag.</figcaption></figure>
-<figure><a href="../../../../img/lri/fin-layup.jpg" target="_blank" rel="noopener"><img src="../../../../img/lri/fin-layup.jpg" alt="Fin section with carbon fiber running from one glass fiber fin across the red tube to the next" loading="lazy"></a><figcaption>The fin section after curing: three layers of carbon fiber over glass fiber.</figcaption></figure>
-<figure><a href="../../../../img/lri/fin-fit-check.jpg" target="_blank" rel="noopener"><img src="../../../../img/lri/fin-fit-check.jpg" alt="White alignment jig fitted over the rocket tube and around the fins" loading="lazy"></a><figcaption>The jig that holds the fins in position.</figcaption></figure>
+<figure><a href="../../../../img/lri/vacuum-bag.jpg"><img src="../../../../img/lri/vacuum-bag.jpg" alt="Carbon fiber layup on the fins and body tube, sealed in a clear vacuum bag on a workbench" loading="lazy"></a><figcaption>The carbon fiber layup curing under a vacuum bag.</figcaption></figure>
+<figure><a href="../../../../img/lri/fin-layup.jpg"><img src="../../../../img/lri/fin-layup.jpg" alt="Fin section with carbon fiber running from one glass fiber fin across the red tube to the next" loading="lazy"></a><figcaption>The fin section after curing: three layers of carbon fiber over glass fiber.</figcaption></figure>
+<figure><a href="../../../../img/lri/fin-fit-check.jpg"><img src="../../../../img/lri/fin-fit-check.jpg" alt="White alignment jig fitted over the rocket tube and around the fins" loading="lazy"></a><figcaption>The jig that holds the fins in position.</figcaption></figure>
 </div>
 
 ## Limits
