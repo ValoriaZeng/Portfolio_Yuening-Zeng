@@ -59,7 +59,7 @@ skills:
     items:
       - name: Linearization and frequency-domain stability analysis
         uses:
-          - text: "Linearized the roll loop at 131 flight points and checked phase and gain margins."
+          - text: "Linearized the roll loop along the flight and checked phase and gain margins."
             post: yjsp-canard-roll-control
             link: Yellow Jacket Space Program
       - name: Nonlinear time-domain simulation

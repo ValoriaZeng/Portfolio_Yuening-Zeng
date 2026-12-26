@@ -571,6 +571,10 @@ body:has(.skills) #subtitle::after, body:has(.skills) #banner .typed-cursor { di
   .journey .project:is(:hover, :has(:focus-visible))::after { background: #ecd28d; }
   .journey-next li:hover .goal { border-color: #ecd28d; }
   .journey-next li:hover .star { background: #fff; }
+  /* The buttons under the profile, in the same way */
+  .home-links a { transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s, color 0s 0.07s; }
+  .home-links a:is(:hover, :focus-visible) { box-shadow: 0 0 0 1px var(--gold), 0 4px 16px rgba(236, 210, 141, 0.35); }
+  .home-links a:not(.main):is(:hover, :focus-visible) { background: var(--gold); border-color: var(--gold); color: var(--navy); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .journey .project:is(:hover, :has(:focus-visible)) { transform: translateY(-4px); }
@@ -578,6 +582,7 @@ body:has(.skills) #subtitle::after, body:has(.skills) #banner .typed-cursor { di
   .journey .project:is(:hover, :has(:focus-visible))::before, .journey .project:is(:hover, :has(:focus-visible))::after { transform: translateY(4px); }
   .journey .project:is(:hover, :has(:focus-visible)) .project-img img { transform: scale(1.03); }
   .journey-next li:hover .star { animation: none; opacity: 1; transform: scale(1.3); }
+  .home-links a:is(:hover, :focus-visible) { transform: translateY(-3px); }
 }
 
 /* "Organization | Role" (helper split_bar): the bar is cut off when a part starts a line */
