@@ -4,6 +4,8 @@ date: 2026-12-24 19:00:00
 project: Active Canard Roll Control
 period: Sep 2026 – Present
 start: "2026-09"
+status: In development
+highlight: [1st, 131] # gold in the excerpt on the home page
 index_img: /img/yjsp/locus-example.png
 index_img_alt: Root locus of a generic textbook system, not of our design
 categories:
@@ -12,7 +14,7 @@ tags:
   - MATLAB/Simulink
   - Controls
   - YJSP
-excerpt: A gain-scheduled PI controller that keeps a rocket from spinning up, checked with a Simulink roll model along the whole flight.
+excerpt: "YJSP's 1st active canard roll control: a gain-scheduled PI controller that keeps a rocket from spinning up, checked at 131 flight points with a Simulink roll model."
 ---
 
 **Active Canard Roll Control** | Georgia Tech | Sep 2026 – Present
@@ -42,7 +44,7 @@ I lead the three-member team developing this system, the first active canard rol
 
 I built a 1-DOF roll model in **MATLAB/Simulink** with servo lag, rate and travel limits, loop delay, canard free play, and the gain schedule. I used it in three ways:
 
-1. **Frozen flight points.** The loop is linearized at many points along the trajectory to find its poles, phase margin, and gain margin.
+1. **Frozen flight points.** The loop is linearized at **131 points** along the trajectory to find its poles, phase margin, and gain margin.
 2. **Full-flight simulation.** A nonlinear time simulation lets the vehicle properties and gains change along the trajectory.
 3. **Robustness checks.** The analysis is repeated with more effective canards, extra loop delay, and free play.
 

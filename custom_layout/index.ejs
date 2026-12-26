@@ -6,30 +6,68 @@ page.banner_img = theme.index.banner_img
 page.banner_img_height = theme.index.banner_img_height
 page.banner_mask_alpha = theme.index.banner_mask_alpha
 const me = site.data.profile
-// Posts with "section: project" in their front matter go under Projects, all others under Experience
-const all = site.posts.sort('-date')
-const isProject = (p) => p.section === 'project'
-const sections = [['Experience', all.filter((p) => !isProject(p))], ['Projects', all.filter(isProject)]]
 const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
-%>
-<h1 class="sr-only"><%= config.title %></h1>
-<div class="home">
-  <aside class="home-side">
-  <section class="home-me" aria-label="About me">
-    <img class="home-photo" src="<%= url_for(me.photo) %>" alt="<%= me.name %>">
-    <div class="home-id">
-      <h2><%= me.name %></h2>
-      <p><%= me.headline %></p>
-      <p class="home-note"><%= me.note %></p>
-    </div>
-    <p class="home-about"><%= me.about %></p>
-    <div class="home-links">
-      <% me.links.forEach((l) => { %><a class="<%= l.main ? 'main' : '' %>" href="<%= link(l.url) %>"<%- l.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"' %>><%= l.text %></a><% }) %>
-    </div>
-  </section>
 
-  <section class="home-skills" aria-label="Skills">
-    <h2 class="home-title">Skills</h2>
+// One block of the home page: "blocks" in profile.yml. Title, period, status and text come from the post,
+// or from the entry itself when it has no post yet
+const all = site.posts.toArray()
+const block = (b) => {
+  const p = b.post && all.find((p) => p.slug === b.post)
+  if (b.post && !p) throw new Error(`profile.yml: there is no post "${b.post}"`)
+  const e = p ? { title: p.title, period: p.period, status: p.status, text: strip_html(p.description || p.excerpt || ''), highlight: p.highlight, url: p.path } : b
+  const [name, role] = e.title.split(' | ')
+  const text = (e.highlight || []).reduce((t, h) => t.replace(escape_html(String(h)), '<b>$&</b>'), escape_html(e.text))
+%>
+  <article class="block <%= b.look || 'half paper' %>">
+    <% if (b.word) { %><p class="word" aria-hidden="true"><%= b.word %></p><% } %>
+    <% if (b.locus) { %><%- partial('_partials/locus') %><p class="block-note">Generic example, not our design</p><% } %>
+    <% if (b.image) { %><img class="block-img" src="<%= url_for(b.image) %>" alt="<%= b.alt %>" loading="lazy"><% } %>
+    <% if (b.key) { %><p class="key"><strong><%= b.key[0] %></strong> <%= b.key[1] %></p><% } %>
+    <div class="block-text">
+      <% if (e.status) { %><p class="label"><%= e.status %></p><% } %>
+      <h3><% if (e.url) { %><a href="<%= url_for(e.url) %>"><%= name %></a><% } else { %><%= name %><% } %></h3>
+      <p class="block-role"><% if (role) { %><span><%= role %></span><% } %> <span><%= e.period %></span></p>
+      <p><%- text %></p>
+    </div>
+  </article>
+<% }
+// Posts that are not in "blocks" follow at the end, so that a new post never goes missing
+const listed = me.blocks.map((b) => b.post)
+const more = all.filter((p) => !listed.includes(p.slug)).map((p) => ({ post: p.slug }))
+%>
+<div class="home">
+<% if (me.opening && me.opening.enable) { %>
+<%- partial('_partials/opening') %>
+<% } else { %>
+<h1 class="sr-only"><%= config.title %></h1>
+<% } %>
+<section class="blocks" aria-label="Experience and projects">
+  <h2 class="sr-only">Experience and projects</h2>
+  <% me.blocks.concat(more).forEach(block) %>
+</section>
+
+<section class="next" aria-labelledby="next">
+  <%- partial('_partials/starfield') %>
+  <div class="wrap">
+    <h2 id="next" class="big">Next</h2>
+    <p class="next-note">pages still blank</p>
+    <ul>
+      <% // One star per goal, left and right in turn; the dotted line leads to the next star
+         const next = me.next || [], starX = (i) => [30, 75, 15][i % 3] + '%'
+         next.forEach((n, i) => { %>
+      <li>
+        <% if (i < next.length - 1) { %><svg class="star-line" aria-hidden="true"><line x1="<%= starX(i) %>" y1="0" x2="<%= starX(i + 1) %>" y2="100%"/></svg><% } %>
+        <span class="star" style="--x: <%= parseInt(starX(i)) / 100 %>" aria-hidden="true"></span>
+        <div class="goal"><h3><%= n.title %></h3><p><%= n.text %></p></div>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<div class="facts wrap">
+  <section class="home-skills" aria-labelledby="home-skills">
+    <h2 id="home-skills" class="big">Skills</h2>
     <% if (me.home_skills === 'cloud') { %>
     <%- partial('_partials/word-cloud', { hide: me.home_cloud_hide || [] }) %>
     <% } else { me.skills.filter((s) => s.home !== false).forEach((s) => { %>
@@ -38,157 +76,36 @@ const link = (u) => /^(https?:|mailto:)/.test(u) ? u : url_for(u)
     <% }) } %>
     <a class="home-more" href="<%= url_for('/skills/') %>">More about my skills</a>
   </section>
-
   <% if (me.honors && me.honors.length) { %>
-  <section class="home-honors" aria-label="Honors">
-    <h2 class="home-title">Honors</h2>
-    <div class="honors">
-      <% me.honors.forEach((h) => { %>
-        <div class="honor">
-          <% if (h.image) { %>
-            <a class="honor-img" href="<%= url_for(h.image) %>" data-caption="<%= [h.title, h.date].filter(Boolean).join(', ') %>"><img src="<%= url_for(h.image) %>" alt="<%= h.alt || h.title + ' certificate' + (h.date ? ', ' + h.date : '') %>" loading="lazy"></a>
-          <% } %>
-          <div>
-          <h3><%= h.title %></h3>
-          <% if (h.from) { %><p><%= h.from %></p><% } %>
-          <% if (h.date) { %><p><%= h.date %></p><% } %>
-          </div>
-        </div>
-      <% }) %>
-    </div>
-  </section>
-  <% } %>
-  </aside>
-
-  <div class="home-main">
-  <% const card = (post, kind) => { %>
-      <article class="project">
-        <% if (post.index_img) { %>
-          <a class="project-img" href="<%= url_for(post.path) %>"><img src="<%= url_for(post.index_img) %>" alt="<%= post.index_img_alt || post.title %>"></a>
+  <section class="home-honors honors" aria-labelledby="home-honors">
+    <h2 id="home-honors" class="big">Honors</h2>
+    <% me.honors.forEach((h) => { %>
+      <div class="honor">
+        <% if (h.image) { %>
+          <a class="honor-img" href="<%= url_for(h.image) %>" data-caption="<%= [h.title, h.date].filter(Boolean).join(', ') %>"><img src="<%= url_for(h.image) %>" alt="<%= h.alt || h.title + ' certificate' + (h.date ? ', ' + h.date : '') %>" loading="lazy"></a>
         <% } %>
-        <div class="project-text">
-          <% if (kind) { %><span class="entry-kind"><%= isProject(post) ? 'Project' : 'Experience' %></span><% } %>
-          <h3><a class="split" href="<%= url_for(post.path) %>"><%- split_bar(post.title.split(" | ")) %></a></h3>
-          <p class="project-period split"><%- split_bar([post.project, post.period]) %></p>
-          <p><%= strip_html(post.description || post.excerpt || '') %></p>
-          <div class="project-tags">
-            <% post.tags.each((tag) => { %><a href="<%= url_for(tag.path) %>"><%= tag.name %></a><% }) %>
-          </div>
+        <div>
+        <h3><%= h.title %></h3>
+        <% if (h.from) { %><p><%= h.from %></p><% } %>
+        <% if (h.date) { %><p><%= h.date %></p><% } %>
         </div>
-      </article>
+      </div>
+    <% }) %>
+  </section>
   <% } %>
-  <% if (me.home_layout === 'journey') {
-    // Latest end first, then latest start: the last month in "period", for example "Sep 2025 – Jun 2026"
-    const end = (p) => Date.parse('1 ' + ((p.period || '').match(/[A-Z][a-z]{2} \d{4}$/) || [p.date.format('MMM YYYY')])[0])
-    const posts = all.toArray().sort((a, b) => end(b) - end(a) || String(b.start || '').localeCompare(String(a.start || '')))
-    const isNow = (p) => /present$/i.test(p.period || '')
-  %>
-  <div class="journey">
-    <section class="journey-next" aria-labelledby="next">
-      <h2 id="next">Next <small>where I am heading</small></h2>
-      <ul>
-        <% // One star per goal, left and right of the meteor (positions in % of the space beside the cards);
-           // the dotted line leads to the next star, from the last one to the meteor
-           const next = me.next || [], starX = (i) => [30, 75, 15][i % 3] + '%'
-           next.forEach((n, i) => { const last = i === next.length - 1 %>
-        <li>
-          <svg class="star-line<%= last ? ' last' : '' %>" aria-hidden="true"><line x1="<%= starX(i) %>" y1="0" x2="<%= last ? '45%' : starX(i + 1) %>" y2="100%"/></svg>
-          <span class="star" style="--x: <%= parseInt(starX(i)) / 100 %>" aria-hidden="true"></span>
-          <div class="goal"><h3><%= n.title %></h3><p><%= n.text %></p></div>
-        </li>
-        <% }) %>
-      </ul>
-    </section>
-    <div class="journey-tail meteor">
-      <section aria-labelledby="now">
-        <h2 id="now">Now <small>what I am working on</small></h2>
-        <% posts.filter(isNow).forEach((p) => card(p, true)) %>
-        <% (me.now || []).forEach((n) => { %>
-        <article class="project">
-          <div class="project-text">
-            <span class="entry-kind">Experience</span>
-            <h3 class="split"><%- split_bar(n.title.split(" | ")) %></h3>
-            <p class="project-period"><%= n.period %></p>
-            <p><%= n.text %></p>
-          </div>
-        </article>
-        <% }) %>
-      </section>
-      <section aria-labelledby="past">
-        <h2 id="past">Past <small>what I have built</small></h2>
-        <% posts.filter((p) => !isNow(p)).forEach((p) => card(p, true)) %>
-      </section>
+</div>
+
+<section class="home-me" aria-label="About me">
+  <div class="wrap">
+    <img class="home-photo" src="<%= url_for(me.photo) %>" alt="<%= me.name %>" width="800" height="800" loading="lazy">
+    <div>
+      <h2 class="big"><%= me.name %></h2>
+      <p class="home-id"><%= me.headline %><br><%= me.note %></p>
+      <p class="home-about"><%= me.about %></p>
+      <div class="home-links">
+        <% me.links.forEach((l) => { %><a class="<%= l.main ? 'main' : '' %>" href="<%= link(l.url) %>"<%- l.url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"' %>><%= l.text %></a><% }) %>
+      </div>
     </div>
   </div>
-  <% } else { sections.forEach(([name, posts]) => { if (posts.length) { %>
-  <section class="home-projects" aria-label="<%= name %>">
-    <h2 class="home-title"><%= name %></h2>
-    <% posts.forEach((post) => card(post)) %>
-  </section>
-  <% } }) } %>
-  </div>
+</section>
 </div>
-<script>
-// Height of the right column, so that it stops scrolling only when its end is visible (custom.css)
-(() => {
-  const side = document.querySelector('.home-side')
-  new ResizeObserver(() => side.style.setProperty('--side-height', side.offsetHeight + 'px')).observe(side)
-})()
-</script>
-<% if (me.home_layout === 'journey') { %>
-<script>
-// Meteor as a progress bar: the head follows the reading position down to the last card and lights up the
-// circles it passes. Without this script, or with reduced motion, the whole line stays gold (custom.css, .live)
-(() => {
-  const tail = document.querySelector('.journey-tail')
-  const cards = [...tail.querySelectorAll('.project')]
-  if (!cards.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  tail.insertAdjacentHTML('afterbegin', '<span class="fill"></span><span class="flow"></span>')
-  tail.classList.add('live')
-  let nodes, end, start, y = 0, last = 0, frame = 0, first = true
-
-  function measure() {
-    const top = tail.getBoundingClientRect().top + parseFloat(getComputedStyle(tail, '::after').top) + 30
-    nodes = cards.map((c) => { const r = c.getBoundingClientRect(); return r.top + r.height / 2 - top })
-    end = nodes[nodes.length - 1]
-    start = top + scrollY
-    // When a light of .flow passes the circle: the lights are 540px apart and move up by that much in 7.2s (--beat)
-    cards.forEach((c, i) => c.style.setProperty('--pass', -(nodes[i] % 540) / 540 * 7.2 + 's'))
-    tail.style.setProperty('--end', end + 'px')
-  }
-  // Height of the head in the window: on the first pixel of the page at the start of the line, later near the
-  // middle, at the end of the page at the last card (or past it)
-  function target() {
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight)
-    const from = Math.min(innerHeight / 2, start), to = Math.max(innerHeight / 2, start + end - max)
-    const p = Math.min(1, Math.max(0, scrollY / max))
-    return Math.min(end, Math.max(0, scrollY + from + (to - from) * p - start))
-  }
-  function draw(now) {
-    const goal = target()
-    y += (goal - y) * (first ? 1 : 1 - Math.exp((last - now) / 140))
-    if (Math.abs(goal - y) < 0.3) y = goal
-    last = now
-    tail.style.setProperty('--y', y + 'px')
-    tail.style.setProperty('--part', y / end)
-    cards.forEach((c, i) => {
-      const passed = nodes[i] <= y + 1
-      if (passed !== c.classList.contains('passed')) {
-        c.classList.toggle('passed', passed)
-        c.classList.toggle('pulse', passed && !first)
-      }
-    })
-    first = false
-    frame = y === goal ? 0 : requestAnimationFrame(draw)
-  }
-  const update = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(draw) } }
-  measure()
-  draw(performance.now())
-  addEventListener('scroll', update, { passive: true })
-  addEventListener('resize', () => { measure(); update() })
-  // Pictures that load later and text that wraps change the length
-  new ResizeObserver(() => { measure(); update() }).observe(tail)
-  new IntersectionObserver(([e]) => tail.closest('.journey').classList.toggle('paused', !e.isIntersecting)).observe(tail.closest('.journey'))
-})()
-</script>
-<% } %>

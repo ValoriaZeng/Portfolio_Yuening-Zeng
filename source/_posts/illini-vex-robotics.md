@@ -4,6 +4,8 @@ date: 2026-12-24 17:30:00
 project: Drivetrain and Intake Design for a Competition Robot
 period: Sep 2025 – Apr 2026
 start: "2025-09"
+status: World Championship 2026
+highlight: [67%] # gold in the excerpt on the home page
 index_img: /img/vex/cover.jpg
 index_img_alt: VEX robot with Illini VEX Robotics and CLNKR plates and a 2026 World Championship medal, behind the CLNKR team sign and a controller
 categories:

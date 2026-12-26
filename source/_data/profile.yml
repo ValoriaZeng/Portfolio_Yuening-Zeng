@@ -1,8 +1,26 @@
-# Right column of the home page
+# Opening of the home page: headline with the rocket in front of it. enable: false leaves it out.
+# "post" is a file name without .md. Another picture needs a transparent background and its own position:
+# .rocket in custom.css.
+opening:
+  enable: true
+  photo: /img/rocket.webp
+  photo_alt: Liquid Rocketry at Illinois rocket with the name Control Freak, seen from below
+  headline: [Pretty plots, don't fly.] # second line is gold
+  text: # small lines at the bottom, one entry per line; empty for none
+    - My simulations assume a perfect world.
+    - My designs don't.
+  now:
+    label: Now
+    title: YJSP's first active roll control system
+    progress: [15, 20] # percent done, from and to (or the same number twice); remove the line for no bar
+    progress_word: developed
+    post: yjsp-canard-roll-control
+
+# Block about me on the home page
 name: Yuening Zeng
 photo: /img/profile.jpg
 headline: "Materials Science and Engineering @ Georgia Tech"
-note: B.S. expected May 2029
+note: B.S. expected May 2028
 about: >-
   I design, analyze, and build hardware for rockets and robots,
   with a focus on structures, simulation, and controls. I am looking for
@@ -12,20 +30,41 @@ links:
   - { text: Email, icon: icon-mail, url: "mailto:yzeng351@gatech.edu" }
   - { text: GitHub, icon: icon-github-fill, url: "https://github.com/ValoriaZeng" }
   - { text: LinkedIn, icon: icon-linkedin, url: "https://www.linkedin.com/in/yuening-zeng-aaba4637b/" }
-# Left column of the home page: "journey" for Next, Now and Past along a meteor (the menu then has no
-# Archives), "blocks" for Experience and Projects. Posts whose period ends in "Present" go under Now,
-# all others under Past.
-home_layout: journey
+# Experience and projects on the home page, in this order. Title, dates, status and text come from the post
+# (file name without .md); work without a post has them here. Posts that are not listed follow at the end.
+# word: giant word. key: number and words in the gold box. look: size and colours, see "Blocks" in custom.css
+blocks:
+  - { post: yjsp-canard-roll-control, word: Roll, look: full navy, locus: true }
+  - post: liquid-rocketry-fins
+    word: Fins
+    look: full paper photo-right
+    image: /img/lri/fin-fit-check.jpg
+    alt: Rocket fins with carbon fiber on the airframe, fitted on a workbench
+    key: ["100", lbf static test load held]
+  - { post: tetrabot-internship, word: Torso, look: half navy }
+  - title: RoboRambler | Mechanical Team Member
+    period: Sep 2026 – Present
+    status: In development
+    text: Dual-yaw turret, 3D-printed mounts, and carbon fiber plates for a RoboMaster sentry robot.
+    word: Sentry
+    look: half paper
+  - post: illini-vex-robotics
+    word: CLNKR
+    look: full tint photo-left
+    image: /img/vex/cover.jpg
+    alt: VEX robot with Illini VEX Robotics and CLNKR plates and a 2026 World Championship medal, behind the CLNKR team sign and a controller
+    key: ["67%", lighter structural parts]
+  - post: engineering-open-house-hitl
+    word: Tunnel
+    look: wide navy photo-behind
+    image: /img/eoh/cover.jpg
+    alt: Tabletop wind tunnel with cardboard end sections, a clear test section, and a box fan
+  - { post: designing-future-visual-novel, word: Four endings, look: narrow gold }
 # Next: what I want to do, best with three entries
 next:
   - { title: CAE / Structures Engineer, text: "The role I am looking for: simulation backed by real tests" }
   - { title: "Aerospace, UAVs, robotics", text: The industries I want to work in }
   - { title: CFD research, text: Joining the Exascale CFD group at Georgia Tech in Jan 2027 }
-# Work under Now that has no post yet
-now:
-  - title: RoboRambler | Mechanical Team Member
-    period: Sep 2026 – Present
-    text: Dual-yaw turret, 3D-printed mounts, and carbon fiber plates for a RoboMaster sentry robot.
 
 # Skills block on the home page: "cloud" for the word cloud of the Tags page, "list" for the names
 # from the list below. home_cloud_hide: tags to leave out of the word cloud there
@@ -187,7 +226,7 @@ honors:
     date: 2026
     image: /img/honors/friends-of-matse-2026.jpg
 
-# Animated night sky behind every page. Set to false to turn it off.
+# Animated night sky behind Next on the home page. Set to false to turn it off.
 starfield: true
 
 # Tags in the footer, in this order. "All tags" below them leads to the Tags page

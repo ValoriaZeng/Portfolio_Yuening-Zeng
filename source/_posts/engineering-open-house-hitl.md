@@ -5,6 +5,8 @@ section: project
 project: Hardware-in-the-Loop Flight Control Demonstrator
 period: Nov 2025 – Apr 2026
 start: "2025-11"
+status: Exhibited 2026
+highlight: [500+ attendees] # gold in the excerpt on the home page
 index_img: /img/eoh/cover.jpg
 index_img_alt: Tabletop wind tunnel with cardboard end sections, a clear test section, and a box fan
 categories:

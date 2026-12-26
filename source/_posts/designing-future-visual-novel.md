@@ -5,6 +5,8 @@ section: project
 project: A Courtroom Game about Gene Editing
 period: Dec 2025
 start: "2025-12"
+status: Playable
+highlight: [four endings] # gold in the excerpt on the home page
 categories:
   - Programming
 tags:

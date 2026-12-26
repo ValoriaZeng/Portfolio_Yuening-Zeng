@@ -30,7 +30,8 @@ const contacts = me.links.filter((l) => !l.main)
       </nav>
       <nav aria-label="Pages">
         <h2>Pages</h2>
-        <% theme.navbar.menu.forEach((m) => { %><a href="<%= url_for(m.link) %>"><%= m.name || __(m.key + '.menu') %></a><% }) %>
+        <a href="<%= url_for('/') %>"><%= __('home.menu') %></a>
+        <% theme.navbar.menu.filter((m) => m.key !== 'home' && m.key !== 'resume').forEach((m) => { %><a href="<%= url_for(m.link) %>"><%= m.name || __(m.key + '.menu') %></a><% }) %>
         <% me.links.filter((l) => l.main).forEach((l) => { %><a href="<%= href(l.url) %>"<%- target(l.url) %>><%= l.text %></a><% }) %>
       </nav>
       <div>

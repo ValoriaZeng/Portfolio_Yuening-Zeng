@@ -1,0 +1,23 @@
+<%
+// Opening of the home page. Texts: "opening" in source/_data/profile.yml, look: "Opening" in custom.css.
+const o = site.data.profile.opening
+const type = (s) => String(s).replace(/'/g, '’')
+const post = o.now && site.posts.toArray().find((p) => p.source.endsWith('/' + o.now.post + '.md'))
+%>
+<section class="opening" aria-label="Opening">
+  <h1><% o.headline.forEach((line) => { %><span class="line"><% type(line).split(' ').forEach((w) => { %><span><%= w %></span> <% }) %></span><% }) %></h1>
+  <div class="rocket"><img src="<%= url_for(o.photo) %>" alt="<%= o.photo_alt %>" width="560" height="1964" fetchpriority="high"></div>
+  <div class="opening-foot">
+    <% if (o.text) { %><p><%- o.text.map((t) => `<span>${type(t)}</span>`).join(' ') %></p><% } %>
+    <% if (post) { %>
+    <a class="opening-now" href="<%= url_for(post.path) %>">
+      <span><%= o.now.label %></span>
+      <strong><%= type(o.now.title) %></strong>
+      <% if (o.now.progress) { const [from, to] = o.now.progress %>
+<span class="scale" aria-hidden="true"><% for (let n = 0; n <= 100; n += 2) { %><i<%- n <= from ? ' class="done"' : n <= to ? ' class="maybe"' : '' %>></i><% } %></span>
+<span class="opening-progress"><%= from === to ? from : from + '–' + to %>% <%= o.now.progress_word %></span>
+      <% } %>
+    </a>
+    <% } %>
+  </div>
+</section>

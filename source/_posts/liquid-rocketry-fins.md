@@ -4,6 +4,8 @@ date: 2026-12-24 18:00:00
 project: Composite Fin Analysis and Rocket Airframe Design
 period: Sep 2025 – Jun 2026
 start: "2025-09"
+status: Flown Jun 2026
+highlight: [100 lbf] # gold in the excerpt on the home page
 index_img: /img/lri/cover.jpg
 index_img_alt: Rocket fins with a carbon fiber layup curing under a vacuum bag
 categories:
@@ -13,7 +15,7 @@ tags:
   - FEA
   - Siemens NX
   - Composites
-excerpt: FEA of composite fins, a load test stand I designed and built, and hands-on composite fabrication for a rocket that flew and was recovered.
+excerpt: "FEA of composite fins, a test stand I designed and built to load them to 100 lbf, and hands-on composite fabrication for a rocket that flew and was recovered."
 ---
 
 **Composite Fin Analysis and Rocket Airframe Design** | Sep 2025 – Jun 2026

@@ -1,0 +1,16 @@
+<%
+page.layout = "tag"
+page.title = [__('tag.title'), page.tag].join(" - ")
+page.subtitle = [__('tag.subtitle'), page.tag].join(" - ")
+page.banner_img = theme.tag.banner_img
+page.banner_img_height = theme.tag.banner_img_height
+page.banner_mask_alpha = theme.tag.banner_mask_alpha
+
+var tag = site.tags.find({name: page.tag}).filter(tag => tag.length).data[0]
+%>
+
+<nav class="back-links" aria-label="Back">
+<a class="back-link" href="<%= url_for('/skills/') %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>All skills</a>
+<a href="<%= url_for('/tags/') %>">All tags</a>
+</nav>
+<%- partial('_partials/archive-list.ejs', { params: { key: page.layout, postTotal: tag ? tag.posts.length : 0 } }) %>

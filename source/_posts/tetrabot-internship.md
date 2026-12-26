@@ -4,13 +4,15 @@ date: 2026-12-24 20:00:00
 project: Humanoid Robot Torso Analysis and Mechanical Design
 period: Jul 2026 – Aug 2026
 start: "2026-07"
+status: Completed
+highlight: [6 kg] # gold in the excerpt on the home page
 categories:
   - Simulation & Design
 tags:
   - SolidWorks
   - FEA
   - Robotics
-excerpt: Static FEA and redesign of a humanoid robot torso, a mount for a six-axis arm, and inclined rail sections for an inspection robot.
+excerpt: "Static FEA and redesign of a humanoid robot torso with a 6 kg arm on each side, a mount for a six-axis arm, and inclined rail sections for an inspection robot."
 ---
 
 **Structural Analysis and Mechanical Design** | Jul 2026 – Aug 2026

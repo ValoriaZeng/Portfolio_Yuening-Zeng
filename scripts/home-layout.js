@@ -4,15 +4,14 @@ const fs = require('fs');
 const path = require('path');
 
 hexo.extend.filter.register('before_generate', () => {
-  ['index.ejs', 'tags.ejs', 'archive.ejs', 'skills.ejs', 'word-cloud.ejs'].forEach((name) => {
-    hexo.theme.setView(name === 'word-cloud.ejs' ? '_partials/' + name : name, fs.readFileSync(path.join(hexo.base_dir, 'custom_layout', name), 'utf8'));
+  ['index.ejs', 'tags.ejs', 'tag.ejs', 'archive.ejs', 'skills.ejs', 'word-cloud.ejs', 'opening.ejs', 'locus.ejs', 'starfield.ejs'].forEach((name) => {
+    hexo.theme.setView(['word-cloud.ejs', 'opening.ejs', 'locus.ejs', 'starfield.ejs'].includes(name) ? '_partials/' + name : name, fs.readFileSync(path.join(hexo.base_dir, 'custom_layout', name), 'utf8'));
   });
 });
 
-// Our own footer and animated night sky on every page.
+// Our own footer on every page.
 hexo.extend.filter.register('theme_inject', (injects) => {
   injects.footer.file('default', path.join(hexo.base_dir, 'custom_layout', 'footer.ejs'));
-  injects.bodyBegin.file('starfield', path.join(hexo.base_dir, 'custom_layout', 'starfield.ejs'));
 });
 
 // With category.enable: false in _config.fluid.yml, forget the categories of all posts before the
@@ -24,16 +23,25 @@ hexo.extend.filter.register('before_generate', async () => {
   hexo.locals.invalidate();
 });
 
-// With home_layout: journey in source/_data/profile.yml the home page is the timeline: no Archives in
-// the menu and footer. The page itself stays.
-let menu;
+// The home page shows all posts, so there is no Archives in the menu and footer. The page itself stays.
 hexo.extend.filter.register('before_generate', () => {
   const { navbar } = hexo.theme.config;
-  menu = menu || navbar.menu;
-  const journey = hexo.locals.get('data').profile.home_layout === 'journey';
-  navbar.menu = journey ? menu.filter((m) => m.key !== 'archive') : menu;
+  navbar.menu = navbar.menu.filter((m) => m.key !== 'archive');
 });
 
 // "A | B" for class split in custom.css: when B does not fit it starts a new line, without the bar.
 hexo.extend.helper.register('split_bar', (parts) => parts.filter(Boolean)
   .map((p) => `<span class="part">${require('hexo-util').escapeHTML(p)}</span>`).join('<span class="sr-only"> | </span>'));
+
+// Label from "status" in the front matter of a post (or of an entry in profile.yml), on the home page and at
+// the top of the post. A status that starts with "In " (In development) is still going on and gets a pulsing dot.
+const statusPill = (status) => !status ? '' :
+  `<span class="status${/^in /i.test(status) ? ' active' : ''}">${require('hexo-util').escapeHTML(String(status))}</span>`;
+hexo.extend.helper.register('status_pill', statusPill);
+hexo.extend.filter.register('after_post_render', (data) => {
+  if (data.layout === 'post' && data.status) data.content = `<p class="post-status">${statusPill(data.status)}</p>\n${data.content}`;
+});
+
+// Title at the top of a post: "Organization | Role" on two lines (class title-role in custom.css).
+hexo.extend.filter.register('after_render:html', (html) => html.replace(/(<span id="subtitle">[^<|]+?) \| ([^<|]+)(<\/span>)/,
+  '$1<span class="sr-only"> | </span><span class="title-role">$2</span>$3'));
